@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="AfterLife.Api/AfterLife.Api.csproj" />
+  <Project Path="AfterLife.Domain/AfterLife.Domain.csproj" />
+  <Project Path="AfterLife.Infrastructure/AfterLife.Infrastructure.csproj" />
+</Solution>

@@ -1,0 +1,6 @@
+* { box-sizing: border-box; }
+html { background: #f8f7f0; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #536050; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #8b5a2b; outline-offset: 5px; }
+::selection { color: #1b3326; background: #d6dfc7; }

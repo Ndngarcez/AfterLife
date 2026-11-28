@@ -3,9 +3,10 @@
 Plataforma gratuita para preservar memórias, histórias de vida e relações
 familiares para as gerações futuras.
 
-O projeto está na fase de preparação. A aplicação ainda não foi criada.
-O desenvolvimento será feito em etapas pequenas, com explicações e SQL manual
-antes da utilização de Entity Framework Core.
+O projeto está na fase de preparação, com os projetos base Angular e ASP.NET Core.
+O desenvolvimento é feito em etapas pequenas, com explicações e SQL manual
+antes da utilização de Entity Framework Core. Ainda não existem funcionalidades
+de contas, árvores familiares ou memórias.
 
 ## Estado confirmado em 28 de novembro de 2026
 
@@ -16,17 +17,22 @@ antes da utilização de Entity Framework Core.
 - Ligação `AfterLife - Ubuntu via SSH` testada no MySQL Workbench.
 - Base de dados `afterlife_dev` criada com `utf8mb4`, ainda sem tabelas.
 - Consulta de teste concluída com `connection_ok = 1`.
+- Frontend Angular 22.2.7 criado e compilado em modo de produção.
+- SDK .NET 10.0.404 instalado; solução ASP.NET Core compilada sem avisos ou erros.
+- API local testada: `GET /health` devolveu HTTP 200 com `status: ok`.
+- Página inicial verificada no navegador, em ecrã largo e em tamanho de telemóvel.
 
 ## Organização
 
 ```text
 AfterLife/
 ├── frontend/
-│   └── afterlife-web/             # Futura aplicação Angular
+│   └── afterlife-web/             # Página inicial Angular
 ├── backend/
-│   ├── AfterLife.Api/             # Futura API ASP.NET Core
+│   ├── AfterLife.Api/             # API ASP.NET Core com endpoint /health
 │   ├── AfterLife.Domain/          # Futuras entidades e regras de negócio
-│   └── AfterLife.Infrastructure/  # Futuro acesso a dados e serviços externos
+│   ├── AfterLife.Infrastructure/  # Futuro acesso a dados e serviços externos
+│   └── AfterLife.slnx            # Solução que reúne os três projetos .NET
 ├── database/
 │   ├── scripts/                   # SQL escrito e estudado manualmente
 │   └── migrations/                # Alterações do esquema, numa fase posterior
@@ -35,12 +41,18 @@ AfterLife/
 └── README.md
 ```
 
-Os ficheiros `.gitkeep` apenas permitem guardar pastas vazias no Git.
-Ainda não existem projetos Angular ou ASP.NET Core nestas pastas.
+Os ficheiros `.gitkeep` apenas permitem guardar as pastas ainda vazias no Git.
+
+## Executar os projetos
+
+Seguir o [guia de execução e aprendizagem](docs/GETTING_STARTED.md).
+O frontend usa `http://127.0.0.1:4200` e a API usa `http://127.0.0.1:5080/health`.
+Nesta etapa, ambos funcionam sem a VM: a ligação da API ao MySQL será feita depois
+de desenharmos e testarmos as primeiras tabelas.
 
 ## Ligação ao ambiente de desenvolvimento
 
-O frontend e a API serão desenvolvidos no Windows. A base de dados está no Ubuntu.
+O frontend e a API são desenvolvidos no Windows. A base de dados está no Ubuntu.
 O Workbench chega ao MySQL através de um túnel SSH:
 
 ```text
@@ -95,7 +107,6 @@ O projeto permanece local. Ainda não existe um repositório remoto configurado.
 
 ## Próximas etapas
 
-1. Verificar as ferramentas Angular e .NET e criar apenas os projetos base.
-2. Desenhar o primeiro modelo entidade-relacionamento do AfterLife.
-3. Criar e testar as primeiras tabelas com SQL manual.
-4. Ligar a API à base de dados e desenvolver uma funcionalidade de cada vez.
+1. Desenhar o primeiro modelo entidade-relacionamento do AfterLife.
+2. Criar e testar as primeiras tabelas com SQL manual.
+3. Ligar a API à base de dados e desenvolver uma funcionalidade de cada vez.

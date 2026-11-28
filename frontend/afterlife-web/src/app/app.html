@@ -1,0 +1,92 @@
+<a class="skip-link" href="#main-content">Saltar para o conteúdo</a>
+
+<div class="page-shell">
+  <header class="site-header">
+    <a class="brand" href="#main-content" aria-label="AfterLife — início">
+      <span class="brand-mark" aria-hidden="true">a.</span>
+      <span>AfterLife</span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#purpose">A ideia</a>
+      <a href="#memories">As memórias</a>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">CADA VIDA TEM UMA HISTÓRIA</p>
+        <h1 id="hero-title">As histórias ficam.<br>As gerações <em>continuam.</em></h1>
+        <p class="hero-description">Um lugar para preservar quem somos, de onde vimos
+          e as memórias que queremos deixar a quem vem depois.</p>
+        <a class="primary-link" href="#purpose">Conhecer o projeto <span aria-hidden="true">↗</span></a>
+        <p class="development-note"><span aria-hidden="true"></span> Projeto em desenvolvimento.</p>
+      </div>
+
+      <figure class="memory-art">
+        <svg viewBox="0 0 420 350" role="img" aria-labelledby="tree-title tree-description">
+          <title id="tree-title">Uma árvore que liga diferentes gerações</title>
+          <desc id="tree-description">Ramos unem pequenos círculos, simbolizando a ligação
+            entre as pessoas de uma família.</desc>
+          <circle class="art-ring" cx="210" cy="170" r="147" />
+          <circle class="art-ring inner-ring" cx="210" cy="170" r="114" />
+          <path class="tree-line" d="M210 308V245M210 245V181M210 245C210 214 117 232 117 190V146M210 245C210 214 303 232 303 190V146M210 181V104M117 146C117 121 70 133 70 103V73M117 146C117 121 162 133 162 103V73M303 146C303 121 258 133 258 103V73M303 146C303 121 350 133 350 103V73" />
+          <g class="tree-node">
+            <circle cx="70" cy="73" r="15" /><circle cx="162" cy="73" r="15" />
+            <circle cx="258" cy="73" r="15" /><circle cx="350" cy="73" r="15" />
+            <circle cx="117" cy="146" r="21" /><circle cx="303" cy="146" r="21" />
+          </g>
+          <circle class="tree-center" cx="210" cy="181" r="31" />
+          <path class="leaf" d="M210 193V168M210 180C195 181 191 170 193 162C204 162 211 169 210 180M210 187C225 187 230 177 227 169C216 169 210 176 210 187" />
+          <circle class="tree-node" cx="210" cy="104" r="10" />
+          <path class="ground-line" d="M178 310H242" />
+        </svg>
+        <figcaption>As nossas raízes. O seu futuro.</figcaption>
+        <span class="art-label" aria-hidden="true">UM LEGADO PARTILHADO</span>
+      </figure>
+    </section>
+
+    <section id="purpose" class="purpose" aria-labelledby="purpose-title">
+      <p class="eyebrow">A IDEIA</p>
+      <h2 id="purpose-title">Uma vida é mais do que um nome numa árvore.</h2>
+      <p>O AfterLife nasce da vontade de dar a conhecer as pessoas por detrás dos nomes:
+        as suas histórias, os seus lugares e os pequenos momentos que fizeram parte da sua vida.</p>
+    </section>
+
+    <section id="memories" class="memories" aria-labelledby="memories-title">
+      <div class="section-heading">
+        <p class="eyebrow">O QUE QUEREMOS PRESERVAR</p>
+        <h2 id="memories-title">O que nos liga, através do tempo.</h2>
+      </div>
+      <div class="memory-grid">
+        <article>
+          <span class="card-number" aria-hidden="true">01</span>
+          <h3>Laços de família</h3>
+          <p>Descobrir as nossas origens e compreender as ligações entre gerações.</p>
+        </article>
+        <article>
+          <span class="card-number" aria-hidden="true">02</span>
+          <h3>Histórias de vida</h3>
+          <p>Dar espaço às experiências e recordações que tornam cada pessoa única.</p>
+        </article>
+        <article>
+          <span class="card-number" aria-hidden="true">03</span>
+          <h3>Memórias com significado</h3>
+          <p>Reunir fotografias, documentos e vozes que ajudam a contar essas histórias.</p>
+        </article>
+      </div>
+    </section>
+
+    <aside class="project-note" aria-label="Estado do projeto">
+      <strong>Estamos a começar.</strong>
+      <p>Esta é a primeira página do AfterLife. As funcionalidades para criar famílias
+        e guardar memórias serão construídas passo a passo.</p>
+    </aside>
+    <router-outlet />
+  </main>
+
+  <footer>
+    <span class="footer-brand">AfterLife</span>
+    <p>Para que cada história encontre o seu amanhã.</p>
+  </footer>
+</div>

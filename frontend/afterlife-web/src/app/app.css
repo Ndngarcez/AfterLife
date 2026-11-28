@@ -1,0 +1,63 @@
+:host { display: block; }
+.page-shell { width: min(1120px, calc(100% - 64px)); margin: auto; }
+.skip-link { position: absolute; top: -100px; left: 16px; padding: 12px 20px; background: #214f41; color: white; z-index: 2; }
+.skip-link:focus { top: 12px; }
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 30px 0; border-bottom: 1px solid #dcded3; }
+.brand { display: flex; gap: 11px; align-items: center; color: #233d32; font-size: 25px; text-decoration: none; font-family: Georgia, serif; font-weight: bold; }
+.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #74866d; border-radius: 50%; font-size: 27px; padding-bottom: 4px; }
+nav { display: flex; gap: 28px; }
+nav a { font-size: 14px; color: #414c43; text-decoration: none; padding: 8px 0; }
+nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 56px; padding: 84px 0 78px; }
+.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #51624f; margin: 0 0 24px; }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: normal; color: #273e31; }
+h1 { font-size: clamp(38px, 4.3vw, 57px); line-height: 1.12; letter-spacing: -2px; margin: 0 0 26px; }
+h1 em { font-weight: normal; color: #5f7255; }
+.hero-description { font-size: 17px; line-height: 1.8; max-width: 460px; margin: 0 0 30px; }
+.primary-link { display: inline-flex; align-items: center; gap: 28px; background: #294e3e; color: #fff; padding: 15px 21px; border-radius: 4px; text-decoration: none; font-size: 14px; }
+.primary-link:hover { background: #193e2e; }
+.primary-link span { font-size: 20px; }
+.development-note { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #61705c; margin-top: 20px; }
+.development-note span { width: 5px; height: 5px; background: #798561; border-radius: 50%; }
+.memory-art { position: relative; margin: 0; background: #e9eddf; border-radius: 45% 45% 8px 8px; padding: 34px 16px 32px; text-align: center; }
+.memory-art svg { width: 100%; display: block; }
+.art-ring { fill: none; stroke: #cdd7bd; stroke-width: 1; }
+.inner-ring { stroke-dasharray: 2 8; }
+.tree-line, .ground-line { fill: none; stroke: #7b8d6c; stroke-width: 2; stroke-linecap: round; }
+.tree-node { fill: #f5f5e9; stroke: #829473; stroke-width: 1.5; }
+.tree-center { fill: #345440; }
+.leaf { fill: none; stroke: #e2e8cc; stroke-width: 1.6; stroke-linecap: round; }
+.memory-art figcaption { font: italic 21px Georgia, serif; color: #48613f; margin-top: 3px; }
+.art-label { display: block; margin-top: 13px; font-size: 9px; letter-spacing: 2px; color: #5e7154; }
+.purpose { border-top: 1px solid #dcded3; padding: 60px 0; max-width: 760px; scroll-margin-top: 24px; }
+.purpose .eyebrow, .section-heading .eyebrow { margin-bottom: 16px; }
+h2 { font-size: clamp(28px, 3vw, 36px); letter-spacing: -.6px; line-height: 1.2; margin: 0 0 20px; }
+.purpose > p:last-child { font-size: 16px; line-height: 1.9; margin: 0; }
+.memories { scroll-margin-top: 24px; }
+.memory-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; margin-top: 36px; }
+.memory-grid article { border-top: 1px solid #b8c2ac; padding-top: 20px; }
+.card-number { font: italic 17px Georgia, serif; color: #697c5d; }
+h3 { font-size: 23px; margin: 22px 0 13px; }
+.memory-grid p { font-size: 14px; line-height: 1.8; margin: 0; }
+.project-note { margin: 62px 0; padding: 24px 28px; background: #eceee4; border-left: 3px solid #819570; font-size: 14px; }
+.project-note strong { color: #314a37; }
+.project-note p { line-height: 1.7; margin: 7px 0 0; max-width: 720px; }
+footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 27px 0; border-top: 1px solid #dcded3; }
+.footer-brand { font: 20px Georgia, serif; color: #314a37; }
+footer p { font-size: 12px; margin: 0; }
+@media (max-width: 760px) {
+  .page-shell { width: min(560px, calc(100% - 40px)); }
+  .site-header { padding: 22px 0; gap: 16px; }
+  nav { gap: 16px; }
+  nav a { font-size: 12px; }
+  .brand { font-size: 22px; gap: 8px; }
+  .brand-mark { width: 32px; height: 32px; font-size: 24px; }
+  .hero { grid-template-columns: 1fr; padding: 54px 0; gap: 38px; }
+  h1 { letter-spacing: -1.3px; }
+  .memory-art { max-width: 400px; width: 100%; margin: auto; }
+  .purpose { padding: 42px 0; }
+  .memory-grid { grid-template-columns: 1fr; gap: 28px; }
+  h3 { margin-top: 12px; }
+  .project-note { margin: 42px 0; padding: 22px; }
+  footer { align-items: flex-start; flex-direction: column; gap: 10px; }
+}

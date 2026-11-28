@@ -1,0 +1,106 @@
+# Executar os projetos base
+
+Esta etapa prepara o frontend Angular e a API ASP.NET Core no Windows.
+Ainda não existem contas, árvores familiares, memórias ou ligação da API ao MySQL.
+A base de dados continua a ser estudada e desenvolvida através de SQL manual.
+
+## O que faz cada parte
+
+- **Frontend:** apresenta a página no navegador; usa Angular e TypeScript.
+- **API:** recebe pedidos HTTP; usa C# e ASP.NET Core.
+- **Domain:** receberá as entidades e as regras de negócio.
+- **Infrastructure:** receberá a implementação do acesso a dados e a serviços.
+
+Neste momento, os projetos Domain e Infrastructure não contêm classes.
+O frontend e a API podem ser executados separadamente. A VM não é necessária
+para estes dois testes iniciais, porque ainda não há consultas ao MySQL.
+
+## Ferramentas
+
+- Node.js 24.21.0 e npm 11.19.0 na preparação inicial.
+- Angular 22.2.7 e Angular CLI local 22.2.8, registados no lockfile.
+- SDK .NET 10.0.404. A versão de partida está registada no `global.json`.
+
+O **runtime** permite executar uma aplicação .NET já compilada. O **SDK** inclui
+as ferramentas necessárias para a criar e compilar. Ter o runtime instalado
+não substitui a instalação do SDK.
+
+Os ficheiros `package.json` e `package-lock.json` registam as dependências do
+frontend. O `global.json` seleciona o SDK para este repositório e permite patches
+compatíveis da mesma série. Não é necessário instalar Entity Framework Core
+nem um conector MySQL nesta etapa.
+
+Referências oficiais: [compatibilidade do Angular](https://angular.dev/reference/versions)
+e [suporte do .NET](https://dotnet.microsoft.com/en-us/platform/support/policy).
+
+## 1. Abrir a API
+
+Num terminal PowerShell, a partir da pasta `AfterLife`:
+
+```powershell
+dotnet run --project .\backend\AfterLife.Api --launch-profile http
+```
+
+Deixar o terminal aberto e visitar <http://127.0.0.1:5080/health>.
+O resultado esperado é:
+
+```json
+{"status":"ok","service":"AfterLife.Api"}
+```
+
+O endereço `/health` confirma apenas que a API responde. Não verifica a base
+de dados. O endereço `/` não tem uma página e devolve 404 nesta etapa.
+
+O ficheiro `Program.cs` cria a aplicação, regista o endpoint `/health` e inicia
+o servidor. `launchSettings.json` define o endereço local e o ambiente de
+desenvolvimento. Estes endereços HTTP destinam-se apenas aos testes locais.
+
+## 2. Abrir o frontend
+
+Noutro terminal PowerShell, a partir da pasta `AfterLife`:
+
+```powershell
+Set-Location .\frontend\afterlife-web
+npm ci
+npm start
+```
+
+Executar `npm ci` na primeira preparação, ou após uma alteração das dependências.
+Se as dependências já estão instaladas, basta `npm start`.
+Abrir <http://127.0.0.1:4200> e deixar este terminal aberto.
+
+As alterações aos ficheiros do frontend atualizam a página durante o desenvolvimento.
+Para parar qualquer um dos servidores, usar `Ctrl+C` no respetivo terminal.
+Se a porta estiver ocupada, verificar primeiro se já existe um servidor deste projeto
+em execução; não terminar processos de outros projetos.
+
+## 3. Verificar a compilação
+
+A partir da pasta `AfterLife`:
+
+```powershell
+dotnet build .\backend\AfterLife.slnx --configuration Release
+Set-Location .\frontend\afterlife-web
+npm run build
+```
+
+Compilar verifica se o código pode ser transformado numa aplicação executável.
+Não substitui os futuros testes de autenticação, permissões e relações familiares.
+
+## Verificação desta etapa — 28 de novembro de 2026
+
+- Compilação .NET em Release concluída sem avisos ou erros.
+- `GET /health` devolveu HTTP 200 e o JSON esperado; `GET /` devolveu 404.
+- Compilação Angular de produção concluída sem avisos.
+- Página inicial devolveu HTTP 200 e foi verificada no navegador a 1280 e 390 px.
+- Links para as secções testados; sem erros ou avisos na consola do navegador.
+- Ambos os servidores escutam apenas em `127.0.0.1`.
+
+## Pequeno exercício
+
+1. Abrir `backend/AfterLife.Api/Program.cs` e identificar o endereço `/health`.
+2. No navegador, confirmar os campos `status` e `service` da resposta.
+3. Distinguir a porta `4200` do frontend da porta `5080` da API.
+
+A etapa seguinte será desenhar as entidades e relações da base de dados antes
+de escrever o primeiro `CREATE TABLE`.

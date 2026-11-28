@@ -1,0 +1,4 @@
+@AfterLifeApi = http://127.0.0.1:5080
+
+GET {{AfterLifeApi}}/health
+Accept: application/json
