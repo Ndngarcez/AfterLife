@@ -1,0 +1,54 @@
+# Dependencias e resultados de compilacao
+node_modules/
+.angular/
+dist/
+bin/
+obj/
+coverage/
+TestResults/
+
+# Configuracoes locais e credenciais
+.vs/
+.idea/
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.user
+*.suo
+*.credential.xml
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+appsettings.*.local.json
+secrets.json
+.local/
+
+# Maquinas virtuais e instaladores
+infrastructure/iso/
+infrastructure/*-check.png
+*.iso
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.ova
+*.ovf
+*.vbox
+*.vbox-prev
+*.sav
+
+# Dados privados, copias de seguranca e ficheiros temporarios
+backups/
+exports/
+uploads/
+*.sql.gz
+*.dump
+*.bak
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
