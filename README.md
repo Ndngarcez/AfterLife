@@ -107,6 +107,10 @@ O projeto permanece local. Ainda não existe um repositório remoto configurado.
 
 ## Próximas etapas
 
-1. Desenhar o primeiro modelo entidade-relacionamento do AfterLife.
+O [primeiro modelo da base de dados](docs/DATA_MODEL.md) está documentado,
+com um diagrama, campos propostos e exemplos fictícios. Esta etapa não criou
+tabelas nem implementou as regras de acesso ou de genealogia.
+
+1. Compreender o modelo: contas, famílias, pessoas e memórias.
 2. Criar e testar as primeiras tabelas com SQL manual.
 3. Ligar a API à base de dados e desenvolver uma funcionalidade de cada vez.
