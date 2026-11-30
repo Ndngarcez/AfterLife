@@ -1,8 +1,9 @@
 # Primeiro modelo da base de dados AfterLife
 
-**Estado:** proposta inicial documentada em 29 de novembro de 2026.
-Este documento descreve o desenho; ainda não cria tabelas nem implementa regras.
-Os exemplos são fictícios. A base `afterlife_dev` não foi alterada nesta etapa.
+**Estado:** desenho inicial de 29 de novembro de 2026, atualizado em 30 de novembro.
+As tabelas `families` e `people` foram implementadas e testadas na
+[primeira etapa SQL](SQL_LESSON_01.md). As restantes sete tabelas e as regras
+transacionais continuam propostas. Os exemplos deste modelo são fictícios.
 
 Para a primeira leitura, começar pelas secções 1 e 2. O dicionário de campos e
 as regras seguintes ficam como referência para os futuros exercícios SQL.
@@ -119,7 +120,8 @@ necessitarão de uma extensão explícita do modelo de permissões.
 Uma data desconhecida fica `NULL`. Se só soubermos «cerca de 1940», registamos
 essa indicação na nota e deixamos a data completa vazia; não inventamos
 `1940-01-01`. `death_date = NULL` não significa que a pessoa está viva.
-Se houver uma data de falecimento, o estado deverá ser `deceased`.
+Se houver uma data ou nota de falecimento, o estado deverá ser `deceased`.
+Notas opcionais vazias devem ser normalizadas para `NULL` pela futura API.
 
 Quando ambas as datas completas forem conhecidas, a data de falecimento não
 pode ser anterior à de nascimento. As notas de datas parciais não permitem
@@ -339,6 +341,7 @@ encontrá-lo no perfil de Manuel e no de Clara: este é um exemplo de normaliza�
 5. Acrescentar memórias, associações, anexos e fontes, com as validações descritas.
 
 Cada passo terá o seu SQL manual e a sua verificação. A primeira criação de
-tabelas ainda não faz parte desta etapa. Este desenho também não é um modelo
+`families` e `people` está concluída; consultar o guia SQL 01 acima.
+Este desenho também não é um modelo
 completo de autenticação, proveniência por facto ou preservação a longo prazo;
 essas decisões serão detalhadas antes de implementar as respetivas funcionalidades.

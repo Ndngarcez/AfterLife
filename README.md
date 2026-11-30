@@ -15,12 +15,17 @@ de contas, árvores familiares ou memórias.
 - Máquina virtual configurada com 2 GB de RAM e 1 CPU virtual.
 - MySQL Community Server instalado e em execução no Ubuntu.
 - Ligação `AfterLife - Ubuntu via SSH` testada no MySQL Workbench.
-- Base de dados `afterlife_dev` criada com `utf8mb4`, ainda sem tabelas.
+- Base de dados `afterlife_dev` criada com `utf8mb4`.
 - Consulta de teste concluída com `connection_ok = 1`.
 - Frontend Angular 22.2.7 criado e compilado em modo de produção.
 - SDK .NET 10.0.404 instalado; solução ASP.NET Core compilada sem avisos ou erros.
 - API local testada: `GET /health` devolveu HTTP 200 com `status: ok`.
 - Página inicial verificada no navegador, em ecrã largo e em tamanho de telemóvel.
+
+Em **30 de novembro de 2026**, foram criadas as tabelas `families` e `people`.
+Os 24 testes de integridade passaram e o exercício com `JOIN` foi confirmado.
+Os dados fictícios foram anulados; as duas tabelas ficaram vazias.
+Ver o [guia SQL 01](docs/SQL_LESSON_01.md).
 
 ## Organização
 
@@ -108,9 +113,10 @@ O projeto permanece local. Ainda não existe um repositório remoto configurado.
 ## Próximas etapas
 
 O [primeiro modelo da base de dados](docs/DATA_MODEL.md) está documentado,
-com um diagrama, campos propostos e exemplos fictícios. Esta etapa não criou
-tabelas nem implementou as regras de acesso ou de genealogia.
+com um diagrama, campos e exemplos fictícios. `families` e `people` já existem;
+as regras de acesso e de genealogia serão implementadas nas próximas etapas.
 
-1. Compreender o modelo: contas, famílias, pessoas e memórias.
-2. Criar e testar as primeiras tabelas com SQL manual.
-3. Ligar a API à base de dados e desenvolver uma funcionalidade de cada vez.
+1. Praticar PK, FK, `INSERT`, `JOIN` e `ROLLBACK` com o guia SQL 01.
+2. Desenvolver contas e permissões de acesso às famílias.
+3. Acrescentar relações familiares e memórias, com testes de integridade.
+4. Ligar a API à base de dados e desenvolver uma funcionalidade de cada vez.
