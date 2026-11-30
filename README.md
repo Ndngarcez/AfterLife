@@ -1,122 +1,104 @@
 # AfterLife
 
-Plataforma gratuita para preservar memórias, histórias de vida e relações
-familiares para as gerações futuras.
+Projeto para construir uma plataforma gratuita de preservação de histórias de
+vida, memórias e relações familiares para as gerações futuras.
 
-O projeto está na fase de preparação, com os projetos base Angular e ASP.NET Core.
-O desenvolvimento é feito em etapas pequenas, com explicações e SQL manual
-antes da utilização de Entity Framework Core. Ainda não existem funcionalidades
-de contas, árvores familiares ou memórias.
+**Estado: em desenvolvimento inicial.** O repositório contém uma página de
+apresentação Angular, uma API ASP.NET Core mínima e as primeiras tabelas MySQL.
+A autenticação, a árvore genealógica e a gestão de memórias ainda não estão
+implementadas.
 
-## Estado confirmado em 28 de novembro de 2026
+## Tecnologias
 
-- VirtualBox instalado no Windows.
-- Ubuntu Server instalado na máquina virtual `AfterLife-Dev`.
-- Máquina virtual configurada com 2 GB de RAM e 1 CPU virtual.
-- MySQL Community Server instalado e em execução no Ubuntu.
-- Ligação `AfterLife - Ubuntu via SSH` testada no MySQL Workbench.
-- Base de dados `afterlife_dev` criada com `utf8mb4`.
-- Consulta de teste concluída com `connection_ok = 1`.
-- Frontend Angular 22.2.7 criado e compilado em modo de produção.
-- SDK .NET 10.0.404 instalado; solução ASP.NET Core compilada sem avisos ou erros.
-- API local testada: `GET /health` devolveu HTTP 200 com `status: ok`.
-- Página inicial verificada no navegador, em ecrã largo e em tamanho de telemóvel.
-
-Em **30 de novembro de 2026**, foram criadas as tabelas `families` e `people`.
-Os 24 testes de integridade passaram e o exercício com `JOIN` foi confirmado.
-Os dados fictícios foram anulados; as duas tabelas ficaram vazias.
-Ver o [guia SQL 01](docs/SQL_LESSON_01.md).
-
-## Organização
-
-```text
-AfterLife/
-├── frontend/
-│   └── afterlife-web/             # Página inicial Angular
-├── backend/
-│   ├── AfterLife.Api/             # API ASP.NET Core com endpoint /health
-│   ├── AfterLife.Domain/          # Futuras entidades e regras de negócio
-│   ├── AfterLife.Infrastructure/  # Futuro acesso a dados e serviços externos
-│   └── AfterLife.slnx            # Solução que reúne os três projetos .NET
-├── database/
-│   ├── scripts/                   # SQL escrito e estudado manualmente
-│   └── migrations/                # Alterações do esquema, numa fase posterior
-├── infrastructure/               # Documentação e configuração do ambiente
-├── docs/                         # Decisões, modelo de dados e aprendizagem
-└── README.md
-```
-
-Os ficheiros `.gitkeep` apenas permitem guardar as pastas ainda vazias no Git.
-
-## Executar os projetos
-
-Seguir o [guia de execução e aprendizagem](docs/GETTING_STARTED.md).
-O frontend usa `http://127.0.0.1:4200` e a API usa `http://127.0.0.1:5080/health`.
-Nesta etapa, ambos funcionam sem a VM: a ligação da API ao MySQL será feita depois
-de desenharmos e testarmos as primeiras tabelas.
-
-## Ligação ao ambiente de desenvolvimento
-
-O frontend e a API são desenvolvidos no Windows. A base de dados está no Ubuntu.
-O Workbench chega ao MySQL através de um túnel SSH:
-
-```text
-Windows: MySQL Workbench
-  → SSH em 127.0.0.1:2222
-  → Ubuntu: SSH na porta 22
-  → Ubuntu: MySQL em 127.0.0.1:3306
-```
-
-| Campo | Valor |
+| Área | Tecnologias |
 | --- | --- |
-| Ligação no Workbench | `AfterLife - Ubuntu via SSH` |
-| Método | Standard TCP/IP over SSH |
-| SSH Hostname | `127.0.0.1:2222` |
-| SSH Username | `ndngarcez` |
-| MySQL Hostname | `127.0.0.1` |
-| MySQL Server Port | `3306` |
-| MySQL Username | `afterlife_dev` |
-| Default Schema | `afterlife_dev` |
+| Frontend | Angular 22, TypeScript, HTML e CSS |
+| Backend | C#, ASP.NET Core 10 |
+| Base de dados | MySQL 8, SQL manual, InnoDB, `utf8mb4` |
+| Desenvolvimento | Git, PowerShell, MySQL Workbench |
+| Ambiente local | Windows e Ubuntu Server em VirtualBox, com acesso MySQL por SSH |
 
-A máquina virtual deve estar ligada antes de abrir a ligação no Workbench.
-A porta SSH encaminhada está limitada ao próprio Windows (`127.0.0.1`).
-A porta MySQL não é encaminhada para o Windows nem exposta à Internet.
+## O que já está implementado
 
-As credenciais SSH e MySQL foram guardadas cifradas no perfil local do Windows,
-fora deste repositório. São palavras-passe diferentes. Não as incluir no código,
-nos scripts SQL, em capturas de ecrã ou em commits.
+- Página inicial em português, responsiva e com navegação entre secções.
+- Endpoint `GET /health`, que confirma que a API está a responder.
+- Modelo entidade-relacionamento documentado para contas, famílias, pessoas e memórias.
+- Tabelas `families` e `people`, com chaves primárias, chave estrangeira e restrições de integridade.
+- Exercício SQL com `INSERT`, `JOIN` e `ROLLBACK`, usando dados fictícios.
+- 24 testes de integração com MySQL para os casos válidos e inválidos destas duas tabelas.
 
-## Como trabalhamos
+O frontend e a API funcionam separadamente nesta fase. O endpoint `/health`
+não consulta o MySQL; a ligação entre a API e a base de dados será desenvolvida
+numa etapa posterior.
 
-- Comunicar e documentar em português de Portugal; usar identificadores em inglês.
-- Explicar e verificar cada etapa antes de avançar.
-- Utilizar dados fictícios nos exemplos e testes.
-- Manter os dados privados por defeito.
-- Desenhar o modelo entidade-relacionamento antes de criar tabelas.
-- Escrever e compreender o SQL antes de automatizar o esquema.
-- Adiar IA, clonagem de voz e avatares para fases futuras.
+## Decisões de implementação
 
-## Controlo de versões
+O desenvolvimento começa pelo modelo relacional e por SQL escrito manualmente,
+antes da integração de Entity Framework Core. As regras já implementadas podem
+ser consultadas diretamente nos [scripts SQL](database/scripts/001_create_families_people.sql)
+e nos [testes de integridade](database/tests/Test-FamiliesPeople.ps1).
 
-Este diretório tem um repositório Git próprio. O Git guarda versões dos ficheiros
-do projeto; não faz cópias de segurança da base de dados nem da máquina virtual.
-O `.gitignore` exclui credenciais comuns, dependências, ficheiros compilados,
-imagens da máquina virtual e diretórios de dados privados.
+O modelo distingue contas de acesso dos perfis das pessoas representadas na
+árvore. Também prevê permissões por família e referências para as memórias,
+distinguindo recordações pessoais de relatos acompanhados por fontes. Essas
+funcionalidades estão descritas no [modelo de dados](docs/DATA_MODEL.md) e ainda
+não estão implementadas na aplicação.
 
-Os scripts SQL de desenvolvimento em `database/scripts/` devem ser versionados.
-As cópias de segurança devem ficar num diretório `backups/`, excluído do Git.
-Antes de cada commit, rever os ficheiros com `git status` e as alterações com
-`git diff` (ou `git diff --cached` para alterações já preparadas).
+## Executar localmente
 
-O projeto permanece local. Ainda não existe um repositório remoto configurado.
+Consultar o [guia de execução](docs/GETTING_STARTED.md) para os pré-requisitos
+e os comandos completos. O projeto usa Node.js 24 e o SDK .NET indicado em
+`global.json`.
+
+| Componente | Endereço local |
+| --- | --- |
+| Frontend Angular | `http://127.0.0.1:4200` |
+| Verificação da API | `http://127.0.0.1:5080/health` |
+
+Os dois projetos podem ser executados sem a máquina virtual nesta fase.
+Para os exercícios SQL, consultar a [configuração do ambiente MySQL](docs/LOCAL_ENVIRONMENT.md)
+e o [guia SQL 01](docs/SQL_LESSON_01.md).
+
+## Validação realizada
+
+Na preparação inicial, as compilações Angular de produção e .NET em Release
+terminaram sem avisos ou erros. A página foi verificada no navegador em ecrã
+largo e em tamanho de telemóvel; o endpoint `/health` devolveu HTTP 200.
+
+Em **30 de novembro de 2026**, os 24 testes passaram no MySQL 8.0.46. Foram
+verificados, entre outros casos, integridade referencial, datas inválidas,
+estados de vida, Unicode e valores por defeito. Os dados fictícios foram
+anulados no fim das transações. Os detalhes e o contrato do adaptador de testes
+estão no [guia dos testes](database/tests/README.md).
+
+Estas verificações cobrem a estrutura atual; ainda não existem testes de
+autenticação, permissões ou genealogia, cujas funcionalidades estão por desenvolver.
+
+## Organização do repositório
+
+```text
+frontend/afterlife-web/           Página inicial Angular
+backend/AfterLife.Api/            API ASP.NET Core
+backend/AfterLife.Domain/         Estrutura para futuras entidades e regras
+backend/AfterLife.Infrastructure/ Estrutura para futuro acesso a dados
+backend/AfterLife.slnx            Solução .NET
+database/scripts/                Criação de tabelas e exercícios SQL
+database/tests/                  Testes de integridade no MySQL
+docs/                            Modelo, decisões e guias de execução
+infrastructure/                  Preparação do ambiente local
+```
+
+Domain e Infrastructure ainda não contêm classes de negócio ou acesso a dados.
+Credenciais, imagens da máquina virtual, dependências e resultados de compilação
+estão excluídos do Git.
 
 ## Próximas etapas
 
-O [primeiro modelo da base de dados](docs/DATA_MODEL.md) está documentado,
-com um diagrama, campos e exemplos fictícios. `families` e `people` já existem;
-as regras de acesso e de genealogia serão implementadas nas próximas etapas.
+1. Desenvolver contas e permissões de acesso às famílias.
+2. Implementar relações familiares, incluindo a prevenção de ciclos genealógicos.
+3. Acrescentar memórias, anexos e fontes, com validações e testes.
+4. Ligar a API ao MySQL e integrar as funcionalidades no frontend.
 
-1. Praticar PK, FK, `INSERT`, `JOIN` e `ROLLBACK` com o guia SQL 01.
-2. Desenvolver contas e permissões de acesso às famílias.
-3. Acrescentar relações familiares e memórias, com testes de integridade.
-4. Ligar a API à base de dados e desenvolver uma funcionalidade de cada vez.
+A visão de longo prazo inclui representações digitais apoiadas em informação
+documentada, distinguindo factos e interpretações. IA, clonagem de voz e avatares
+ficam fora da primeira versão.
