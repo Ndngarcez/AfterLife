@@ -1,9 +1,11 @@
 # Primeiro modelo da base de dados AfterLife
 
-**Estado:** desenho inicial de 29 de novembro de 2026, atualizado em 30 de novembro.
-As tabelas `families` e `people` foram implementadas e testadas na
-[primeira etapa SQL](SQL_LESSON_01.md). As restantes sete tabelas e as regras
-transacionais continuam propostas. Os exemplos deste modelo são fictícios.
+**Estado:** desenho inicial de 29 de novembro de 2026, atualizado em 1 de dezembro.
+As tabelas `families` e `people` foram implementadas na
+[primeira etapa SQL](SQL_LESSON_01.md). A [segunda etapa](SQL_LESSON_02.md)
+acrescenta `users` e `family_memberships`. As restantes cinco tabelas, a
+autenticação, a autorização na API e as regras transacionais continuam propostas.
+Os exemplos deste modelo são fictícios.
 
 Para a primeira leitura, começar pelas secções 1 e 2. O dicionário de campos e
 as regras seguintes ficam como referência para os futuros exercícios SQL.
@@ -55,19 +57,24 @@ proprietário terá de acontecer na mesma transação.
 
 ## 3. O papel de cada tabela
 
-Os campos abaixo são a proposta para preparar o SQL. Os tipos e limites serão
-confirmados quando escrevermos cada `CREATE TABLE`.
+Os campos abaixo descrevem o modelo. As quatro tabelas já criadas têm os tipos
+e limites definidos nos scripts 001 e 003; as restantes são propostas a confirmar
+quando escrevermos cada `CREATE TABLE`.
 
 ### `users` — contas de acesso
 
 - `id`: identificador da conta, chave primária.
 - `display_name`: nome apresentado na aplicação.
-- `email` e `normalized_email`: endereço original e versão normalizada para pesquisa.
-- `password_hash`: resultado do mecanismo de hashing da autenticação.
+- `email` e `normalized_email`: endereço original e coluna gerada com
+  `LOWER(TRIM(email))`, calculada pelo MySQL e com índice único.
+- `password_hash`: resultado do futuro mecanismo de hashing da autenticação;
+  `NULL` significa que não existe credencial configurada.
 - `created_at` e `deactivated_at`: criação e eventual desativação da conta.
 
-`normalized_email` será único segundo uma política de normalização explícita;
-não vamos depender implicitamente da comparação de acentos da base de dados.
+`normalized_email` é único com comparação `utf8mb4_0900_bin`. A política inicial
+ignora maiúsculas e espaços comuns exteriores, mas preserva pontos, `+` e acentos.
+Não valida a sintaxe nem a posse do email, nem normaliza NFC/IDNA. O guia SQL 02
+explica os limites e a necessidade de adaptar o normalizador/mapeamento do Identity.
 As palavras-passe nunca serão guardadas em texto simples nem calculadas com uma
 função SQL. A integração de autenticação deverá usar componentes mantidos do
 ASP.NET Core. Esta entidade ainda não é um esquema completo de ASP.NET Core
@@ -91,6 +98,10 @@ publicação da árvore ou das memórias.
 - `role`: `owner`, `editor` ou `viewer`.
 - `joined_at` e `revoked_at`: início e eventual revogação do acesso.
 - Chave primária composta: `(family_id, user_id)`; uma associação por par.
+
+A tabela e os valores permitidos já existem; o papel por defeito é `viewer`.
+O exercício SQL 02 demonstra a filtragem de participações ativas. O comportamento
+de acesso da tabela seguinte ainda terá de ser aplicado pela API.
 
 | Papel ativo | Consultar | Criar e editar conteúdo | Gerir membros e papéis |
 | --- | --- | --- | --- |
@@ -340,8 +351,10 @@ encontrá-lo no perfil de Manuel e no de Clara: este é um exemplo de normaliza�
 4. Acrescentar filiação e testar relações inválidas e ciclos.
 5. Acrescentar memórias, associações, anexos e fontes, com as validações descritas.
 
-Cada passo terá o seu SQL manual e a sua verificação. A primeira criação de
-`families` e `people` está concluída; consultar o guia SQL 01 acima.
+Cada passo terá o seu SQL manual e a sua verificação. As estruturas SQL de
+`families`, `people`, `users` e `family_memberships` estão criadas; consultar
+os guias SQL 01 e 02. O próximo passo continua a ser a regra do proprietário
+ativo e a autorização, antes de expor funcionalidades na API.
 Este desenho também não é um modelo
 completo de autenticação, proveniência por facto ou preservação a longo prazo;
 essas decisões serão detalhadas antes de implementar as respetivas funcionalidades.

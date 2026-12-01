@@ -102,5 +102,6 @@ Não substitui os futuros testes de autenticação, permissões e relações fam
 2. No navegador, confirmar os campos `status` e `service` da resposta.
 3. Distinguir a porta `4200` do frontend da porta `5080` da API.
 
-Continuar com o [modelo da base de dados](DATA_MODEL.md) e com o
-[guia SQL 01 — famílias e pessoas](SQL_LESSON_01.md).
+Continuar com o [modelo da base de dados](DATA_MODEL.md), o
+[guia SQL 01 — famílias e pessoas](SQL_LESSON_01.md) e o
+[guia SQL 02 — contas e membros](SQL_LESSON_02.md).

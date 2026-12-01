@@ -45,3 +45,23 @@ acima, usando o cliente MySQL e o método de autenticação desse ambiente.
 
 Em 30 de novembro de 2026, os **24 testes passaram** no MySQL `8.0.46`.
 Contagens iniciais e finais: `families = 0`, `people = 0`.
+
+## Contas e membros — SQL 02
+
+Aplicar uma vez `003_create_users_memberships.sql`, depois do script 001.
+O programa `Test-UsersMemberships.ps1` usa o mesmo contrato RunSql descrito acima:
+
+```powershell
+. .\.local\Invoke-AfterLifeSql.ps1
+& .\database\tests\Test-UsersMemberships.ps1 -RunSql {
+    param($query)
+    Invoke-AfterLifeSql -Sql $query
+}
+```
+
+Em 1 de dezembro de 2026, os **35 testes passaram** no MySQL 8.0.46.
+Foram verificadas normalização e unicidade do email, coluna gerada, papéis,
+FKs, datas e exclusão de participações revogadas/contas desativadas nas consultas.
+Os casos negativos confirmam que a preparação terminou antes do erro esperado.
+Contagens antes e depois: families/people/users/family_memberships = 0/0/0/0.
+Estas consultas não constituem autorização na API nem garantem o último owner.

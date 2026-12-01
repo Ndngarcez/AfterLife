@@ -136,5 +136,6 @@ com um nome fictício e `@practice_family_id`. Mantém o `ROLLBACK` no fim.
 O `JOIN` deverá mostrar três pessoas e a primeira contagem deverá ser `3`;
 as duas contagens finais deverão continuar a ser `0`.
 
-Depois de compreendermos esta relação, a próxima etapa do modelo é desenvolver
-contas e permissões de acesso às famílias.
+Depois de compreendermos esta relação, continuar com o
+[guia SQL 02 — contas e membros](SQL_LESSON_02.md). Essa etapa acrescenta a
+estrutura das participações; a autorização na API será desenvolvida depois.

@@ -23,9 +23,9 @@ implementadas.
 - Página inicial em português, responsiva e com navegação entre secções.
 - Endpoint `GET /health`, que confirma que a API está a responder.
 - Modelo entidade-relacionamento documentado para contas, famílias, pessoas e memórias.
-- Tabelas `families` e `people`, com chaves primárias, chave estrangeira e restrições de integridade.
+- Tabelas `families`, `people`, `users` e `family_memberships`, com chaves primárias, estrangeiras e restrições de integridade.
 - Exercício SQL com `INSERT`, `JOIN` e `ROLLBACK`, usando dados fictícios.
-- 24 testes de integração com MySQL para os casos válidos e inválidos destas duas tabelas.
+- 24 testes de famílias/pessoas e 35 testes de contas/membros no MySQL.
 
 O frontend e a API funcionam separadamente nesta fase. O endpoint `/health`
 não consulta o MySQL; a ligação entre a API e a base de dados será desenvolvida
@@ -94,7 +94,7 @@ estão excluídos do Git.
 
 ## Próximas etapas
 
-1. Desenvolver contas e permissões de acesso às famílias.
+1. Implementar a regra do proprietário ativo e a autorização; as estruturas SQL de contas e membros já existem.
 2. Implementar relações familiares, incluindo a prevenção de ciclos genealógicos.
 3. Acrescentar memórias, anexos e fontes, com validações e testes.
 4. Ligar a API ao MySQL e integrar as funcionalidades no frontend.
@@ -102,3 +102,5 @@ estão excluídos do Git.
 A visão de longo prazo inclui representações digitais apoiadas em informação
 documentada, distinguindo factos e interpretações. IA, clonagem de voz e avatares
 ficam fora da primeira versão.
+
+A [segunda etapa SQL](docs/SQL_LESSON_02.md), validada em 1 de dezembro de 2026, acrescenta contas sem credenciais, participações por família e consultas de membros ativos. O login e a autorização continuam por implementar.

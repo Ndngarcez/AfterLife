@@ -75,3 +75,5 @@ para fornecer um adaptador noutro ambiente.
 O Git guarda versões do código e da documentação. As cópias de segurança da
 base de dados e dos futuros ficheiros enviados pelos utilizadores precisarão
 de um processo próprio.
+
+Em 1 de dezembro de 2026 foram acrescentadas users e family_memberships; os 35 novos testes passaram. Ver o [guia SQL 02](SQL_LESSON_02.md).
