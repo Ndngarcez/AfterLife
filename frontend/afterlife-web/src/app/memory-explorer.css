@@ -1,4 +1,19 @@
 :host { display: block; }
+.family-profiles { margin-top: 32px; }
+.family-profiles > p { font-size: 14px; line-height: 1.7; }
+.profile-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; }
+.profile-button { display: flex; align-items: center; gap: 14px; padding: 18px; text-align: left; }
+.profile-button, .all-people { font: inherit; color: #294e3e; background: #fffef9; border: 1px solid #89967e; border-radius: 6px; cursor: pointer; }
+.profile-button[aria-pressed="true"] { background: #e0e8d8; border: 2px solid #294e3e; padding: 17px; }
+.profile-initials { display: grid; place-items: center; width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%; background: #e9eddf; font-family: Georgia, serif; }
+.profile-button strong { font-size: 14px; }
+.profile-role { display: block; font-size: 12px; margin-top: 5px; }
+.all-people { margin-top: 12px; padding: 10px 14px; font-size: 13px; }
+.all-people[aria-pressed="true"] { background: #294e3e; color: white; }
+.profile-biography { border-left: 3px solid #89967e; padding: 16px 20px; margin-top: 20px; max-width: 700px; }
+.profile-biography h4 { margin: 0; color: #294e3e; }
+.profile-biography p { line-height: 1.8; margin: 8px 0; }
+.profile-biography span { font-size: 12px; }
 .view-controls { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #dcded3; }
 .view-controls .memory-filters { margin: 0; }
 .sort-control { display: grid; gap: 8px; font-size: 13px; }

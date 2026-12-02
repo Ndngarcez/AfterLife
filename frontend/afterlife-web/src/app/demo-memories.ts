@@ -1,5 +1,14 @@
+export const DEMO_PEOPLE = [
+  { id: 'antonio', name: 'António Oliveira', initials: 'AO', role: 'Avô', biography: 'Guarda as recordações da infância na aldeia e das pequenas aventuras partilhadas com o irmão.' },
+  { id: 'leonor', name: 'Leonor Oliveira', initials: 'LO', role: 'Avó', biography: 'Partilha as tradições da cozinha e os encontros de domingo que juntavam a família à mesma mesa.' },
+  { id: 'clara', name: 'Clara Oliveira', initials: 'CO', role: 'Neta', biography: 'Recorda as férias com o avô, as conversas no jardim e a oliveira que plantaram juntos.' },
+] as const;
+
+export type DemoPersonId = typeof DEMO_PEOPLE[number]['id'];
+
 export interface DemoMemory {
   id: number;
+  narratorId: DemoPersonId;
   category: 'Histórias' | 'Tradições' | 'Lugares';
   year: string;
   title: string;
@@ -13,6 +22,7 @@ export interface DemoMemory {
 export const DEMO_MEMORIES: readonly DemoMemory[] = [
   {
     id: 1,
+    narratorId: 'antonio',
     category: 'Histórias',
     year: '1968',
     title: 'A primeira bicicleta',
@@ -26,6 +36,7 @@ export const DEMO_MEMORIES: readonly DemoMemory[] = [
   },
   {
     id: 2,
+    narratorId: 'leonor',
     category: 'Tradições',
     year: '1985',
     title: 'Domingos à volta da mesa',
@@ -39,6 +50,7 @@ export const DEMO_MEMORIES: readonly DemoMemory[] = [
   },
   {
     id: 3,
+    narratorId: 'clara',
     category: 'Lugares',
     year: '2002',
     title: 'O jardim da nossa infância',

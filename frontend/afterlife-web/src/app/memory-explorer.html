@@ -2,6 +2,27 @@
       <p class="eyebrow">UM PRIMEIRO OLHAR</p>
       <h2 id="demo-title">Pequenas memórias, grandes ligações.</h2>
       <p class="demo-intro">Conhece algumas recordações da família Oliveira, uma família inteiramente fictícia criada para esta demonstração.</p>
+      <section class="family-profiles" aria-labelledby="family-profiles-title">
+        <h3 id="family-profiles-title">Quem conta estas histórias</h3>
+        <p>Escolhe uma pessoa para explorar os seus relatos. Todos os perfis são fictícios.</p>
+        <div class="profile-options" role="group" aria-label="Filtrar memórias por pessoa">
+          @for (person of people; track person.id) {
+            <button type="button" class="profile-button" [attr.aria-pressed]="selectedPersonId() === person.id"
+              (click)="selectedPersonId.set(person.id)">
+              <span class="profile-initials" aria-hidden="true">{{ person.initials }}</span>
+              <span><strong>{{ person.name }}</strong><span class="profile-role">{{ person.role }}</span></span>
+            </button>
+          }
+        </div>
+        <button type="button" class="all-people" [attr.aria-pressed]="selectedPersonId() === null" (click)="selectedPersonId.set(null)">Todas as pessoas</button>
+        @if (selectedPerson(); as person) {
+          <div class="profile-biography">
+            <h4>{{ person.name }}</h4>
+            <p>{{ person.biography }}</p>
+            <span>Perfil fictício · Memórias contadas por esta pessoa</span>
+          </div>
+        }
+      </section>
       <div class="memory-search">
         <label for="memory-search">Procurar nas memórias de exemplo</label>
         <input id="memory-search" #searchInput type="search" [value]="searchQuery()"
@@ -26,8 +47,8 @@
           </select>
         </label>
       </div>
-      <p class="result-count" role="status">{{ visibleMemories().length }} {{ visibleMemories().length === 1 ? 'memória de exemplo' : 'memórias de exemplo' }} · {{ newestFirst() ? 'Mais recentes primeiro' : 'Mais antigas primeiro' }}</p>
-      @if (searchQuery() || selectedFilter() !== 'Todas') {
+      <p class="result-count" role="status">{{ visibleMemories().length }} {{ visibleMemories().length === 1 ? 'memória de exemplo' : 'memórias de exemplo' }} · {{ selectedPerson()?.name ?? 'Todas as pessoas' }} · {{ newestFirst() ? 'Mais recentes primeiro' : 'Mais antigas primeiro' }}</p>
+      @if (searchQuery() || selectedFilter() !== 'Todas' || selectedPersonId()) {
         <button class="reset-search" type="button" (click)="resetSearch(); searchInput.focus()">Limpar pesquisa e filtros</button>
       }
       <div class="demo-grid" [class.timeline]="timelineView()">
@@ -59,7 +80,7 @@
         } @empty {
           <div class="empty-results">
             <h3>Não encontrámos memórias.</h3>
-            <p>Experimenta outra palavra ou escolhe uma categoria diferente.</p>
+            <p>Experimenta outra palavra, pessoa ou categoria. Também podes limpar a pesquisa e os filtros para voltar a ver todas as memórias.</p>
           </div>
         }
       </div>

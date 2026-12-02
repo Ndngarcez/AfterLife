@@ -28,6 +28,8 @@ implementadas.
   a pesquisa também encontra palavras no relato completo.
 - Alternância entre cartões e linha do tempo, com ordenação cronológica nos dois
   sentidos, preservando a pesquisa e os filtros selecionados.
+- Perfis fictícios da família de exemplo, com biografias e seleção das memórias
+  por narrador, combinada com pesquisa e categoria.
 - Endpoint `GET /health`, que confirma que a API está a responder.
 - Modelo entidade-relacionamento documentado para contas, famílias, pessoas e memórias.
 - Tabelas `families`, `people`, `users` e `family_memberships`, com chaves primárias, estrangeiras e restrições de integridade.
