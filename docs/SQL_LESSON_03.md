@@ -81,3 +81,6 @@ Isto valida este protocolo de revogação entre duas sessões cooperantes. Ainda
 não implementa autorização na API, nem testa despromoção, eliminação de contas
 ou desativação que afete várias famílias. Esses caminhos devem seguir um
 protocolo comum antes de a regra ser considerada completa.
+
+Continuar com o [exercício SQL 04](SQL_LESSON_04.md), que estuda mudanças de
+papel e desativação de uma conta em várias famílias, em casos sequenciais.

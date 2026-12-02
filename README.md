@@ -28,6 +28,8 @@ implementadas.
 - 24 testes de famílias/pessoas e 35 testes de contas/membros no MySQL.
 - Teste de duas revogações simultâneas, com bloqueio na família e preservação
   do último proprietário no protocolo experimental descrito no [guia SQL 03](docs/SQL_LESSON_03.md).
+- Exercício validado de mudanças de papel e desativação de contas em várias
+  famílias, com sete verificações sequenciais no [guia SQL 04](docs/SQL_LESSON_04.md).
 
 O frontend e a API funcionam separadamente nesta fase. O endpoint `/health`
 não consulta o MySQL; a ligação entre a API e a base de dados será desenvolvida
