@@ -77,58 +77,7 @@
       </div>
     </section>
 
-    <section id="demo" class="demo" aria-labelledby="demo-title">
-      <p class="eyebrow">UM PRIMEIRO OLHAR</p>
-      <h2 id="demo-title">Pequenas memórias, grandes ligações.</h2>
-      <p class="demo-intro">Conhece algumas recordações da família Oliveira, uma família inteiramente fictícia criada para esta demonstração.</p>
-      <div class="memory-search">
-        <label for="memory-search">Procurar nas memórias de exemplo</label>
-        <input id="memory-search" #searchInput type="search" [value]="searchQuery()"
-          (input)="searchQuery.set(searchInput.value)" placeholder="Ex.: António, jardim ou 1985"
-          aria-describedby="search-hint" />
-        <p id="search-hint">Pesquisa por pessoa, título, texto ou ano, com ou sem acentos.</p>
-      </div>
-      <div class="memory-filters" role="group" aria-label="Filtrar memórias por categoria">
-        @for (filter of filters; track filter) {
-          <button type="button" [attr.aria-pressed]="selectedFilter() === filter" (click)="selectedFilter.set(filter)">{{ filter }}</button>
-        }
-      </div>
-      <p class="result-count" role="status">{{ visibleMemories().length }} {{ visibleMemories().length === 1 ? 'memória de exemplo' : 'memórias de exemplo' }}</p>
-      @if (searchQuery() || selectedFilter() !== 'Todas') {
-        <button class="reset-search" type="button" (click)="resetSearch(); searchInput.focus()">Limpar pesquisa e filtros</button>
-      }
-      <div class="demo-grid">
-        @for (memory of visibleMemories(); track memory.id) {
-          <article class="demo-card">
-            <p class="memory-meta">{{ memory.category }} <span aria-hidden="true">·</span> {{ memory.year }}</p>
-            <h3>{{ memory.title }}</h3>
-            <p class="memory-person">{{ memory.person }}</p>
-            <p class="memory-story">{{ memory.text }}</p>
-            <span class="fiction-label">Relato fictício</span>
-            <details class="memory-details">
-              <summary [attr.aria-label]="'Ler relato completo: ' + memory.title">Ler relato completo</summary>
-              @for (paragraph of memory.paragraphs; track $index) {
-                <p>{{ paragraph }}</p>
-              }
-              <dl>
-                <dt>Quem conta esta história</dt>
-                <dd>{{ memory.narrator }} · personagem fictícia</dd>
-                <dt>Ano representado</dt>
-                <dd>{{ memory.year }}</dd>
-                <dt>Origem do conteúdo</dt>
-                <dd>Texto criado para a demonstração. Não corresponde a um testemunho real nem está acompanhado de documentos históricos.</dd>
-              </dl>
-            </details>
-          </article>
-        } @empty {
-          <div class="empty-results">
-            <h3>Não encontrámos memórias.</h3>
-            <p>Experimenta outra palavra ou escolhe uma categoria diferente.</p>
-          </div>
-        }
-      </div>
-      <p class="demo-disclaimer">Demonstração de navegação. Ainda não é possível criar ou guardar memórias.</p>
-    </section>
+    <app-memory-explorer />
 
     <aside class="project-note" aria-label="Estado do projeto">
       <strong>Estamos a começar.</strong>

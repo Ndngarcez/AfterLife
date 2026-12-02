@@ -26,6 +26,8 @@ implementadas.
   sem recolha de dados ou ligação à base de dados.
 - Leitura expandida dos relatos fictícios, com narrador, ano e origem do conteúdo;
   a pesquisa também encontra palavras no relato completo.
+- Alternância entre cartões e linha do tempo, com ordenação cronológica nos dois
+  sentidos, preservando a pesquisa e os filtros selecionados.
 - Endpoint `GET /health`, que confirma que a API está a responder.
 - Modelo entidade-relacionamento documentado para contas, famílias, pessoas e memórias.
 - Tabelas `families`, `people`, `users` e `family_memberships`, com chaves primárias, estrangeiras e restrições de integridade.
