@@ -65,3 +65,14 @@ FKs, datas e exclusão de participações revogadas/contas desativadas nas consu
 Os casos negativos confirmam que a preparação terminou antes do erro esperado.
 Contagens antes e depois: families/people/users/family_memberships = 0/0/0/0.
 Estas consultas não constituem autorização na API nem garantem o último owner.
+
+## Concorrência — último proprietário
+
+`Test-LastOwnerConcurrency.ps1` acrescenta um teste com duas sessões reais.
+O teste passou em 2 de dezembro de 2026: uma revogação foi aceite; a outra
+esperou pelo bloqueio, recontou os proprietários e foi impedida pela condição.
+Os dados fictícios temporariamente gravados foram removidos no fim.
+
+Consultar o [guia SQL 03](../../docs/SQL_LESSON_03.md) para o comando, o contrato
+do adaptador, a limpeza e os limites. Este teste não substitui os 59 testes de
+integridade nem valida todos os caminhos de alteração de proprietários.

@@ -26,6 +26,8 @@ implementadas.
 - Tabelas `families`, `people`, `users` e `family_memberships`, com chaves primárias, estrangeiras e restrições de integridade.
 - Exercício SQL com `INSERT`, `JOIN` e `ROLLBACK`, usando dados fictícios.
 - 24 testes de famílias/pessoas e 35 testes de contas/membros no MySQL.
+- Teste de duas revogações simultâneas, com bloqueio na família e preservação
+  do último proprietário no protocolo experimental descrito no [guia SQL 03](docs/SQL_LESSON_03.md).
 
 O frontend e a API funcionam separadamente nesta fase. O endpoint `/health`
 não consulta o MySQL; a ligação entre a API e a base de dados será desenvolvida
