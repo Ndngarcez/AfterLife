@@ -19,7 +19,7 @@
         <h1 id="hero-title">As histórias ficam.<br>As gerações <em>continuam.</em></h1>
         <p class="hero-description">Um lugar para preservar quem somos, de onde vimos
           e as memórias que queremos deixar a quem vem depois.</p>
-        <a class="primary-link" href="#purpose">Conhecer o projeto <span aria-hidden="true">↗</span></a>
+        <a class="primary-link" href="#demo">Explorar uma demonstração <span aria-hidden="true">↗</span></a>
         <p class="development-note"><span aria-hidden="true"></span> Projeto em desenvolvimento.</p>
       </div>
 
@@ -77,9 +77,33 @@
       </div>
     </section>
 
+    <section id="demo" class="demo" aria-labelledby="demo-title">
+      <p class="eyebrow">UM PRIMEIRO OLHAR</p>
+      <h2 id="demo-title">Pequenas memórias, grandes ligações.</h2>
+      <p class="demo-intro">Conhece algumas recordações da família Oliveira, uma família inteiramente fictícia criada para esta demonstração.</p>
+      <div class="memory-filters" role="group" aria-label="Filtrar memórias por categoria">
+        @for (filter of filters; track filter) {
+          <button type="button" [attr.aria-pressed]="selectedFilter() === filter" (click)="selectedFilter.set(filter)">{{ filter }}</button>
+        }
+      </div>
+      <p class="result-count" role="status">{{ visibleMemories().length }} {{ visibleMemories().length === 1 ? 'memória de exemplo' : 'memórias de exemplo' }}</p>
+      <div class="demo-grid">
+        @for (memory of visibleMemories(); track memory.id) {
+          <article class="demo-card">
+            <p class="memory-meta">{{ memory.category }} <span aria-hidden="true">·</span> {{ memory.year }}</p>
+            <h3>{{ memory.title }}</h3>
+            <p class="memory-person">{{ memory.person }}</p>
+            <p class="memory-story">{{ memory.text }}</p>
+            <span class="fiction-label">Relato fictício</span>
+          </article>
+        }
+      </div>
+      <p class="demo-disclaimer">Demonstração de navegação. Ainda não é possível criar ou guardar memórias.</p>
+    </section>
+
     <aside class="project-note" aria-label="Estado do projeto">
       <strong>Estamos a começar.</strong>
-      <p>Esta é a primeira página do AfterLife. As funcionalidades para criar famílias
+      <p>Já podes explorar exemplos de memórias nesta página. As funcionalidades para criar famílias
         e guardar memórias serão construídas passo a passo.</p>
     </aside>
     <router-outlet />

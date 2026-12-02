@@ -21,6 +21,8 @@ implementadas.
 ## O que já está implementado
 
 - Página inicial em português, responsiva e com navegação entre secções.
+- Demonstração interativa com três memórias fictícias e filtros por categoria,
+  sem recolha de dados ou ligação à base de dados.
 - Endpoint `GET /health`, que confirma que a API está a responder.
 - Modelo entidade-relacionamento documentado para contas, famílias, pessoas e memórias.
 - Tabelas `families`, `people`, `users` e `family_memberships`, com chaves primárias, estrangeiras e restrições de integridade.
