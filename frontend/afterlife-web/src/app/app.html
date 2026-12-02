@@ -105,6 +105,20 @@
             <p class="memory-person">{{ memory.person }}</p>
             <p class="memory-story">{{ memory.text }}</p>
             <span class="fiction-label">Relato fictício</span>
+            <details class="memory-details">
+              <summary [attr.aria-label]="'Ler relato completo: ' + memory.title">Ler relato completo</summary>
+              @for (paragraph of memory.paragraphs; track $index) {
+                <p>{{ paragraph }}</p>
+              }
+              <dl>
+                <dt>Quem conta esta história</dt>
+                <dd>{{ memory.narrator }} · personagem fictícia</dd>
+                <dt>Ano representado</dt>
+                <dd>{{ memory.year }}</dd>
+                <dt>Origem do conteúdo</dt>
+                <dd>Texto criado para a demonstração. Não corresponde a um testemunho real nem está acompanhado de documentos históricos.</dd>
+              </dl>
+            </details>
           </article>
         } @empty {
           <div class="empty-results">

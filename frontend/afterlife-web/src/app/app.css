@@ -1,4 +1,10 @@
 :host { display: block; }
+.demo-card { align-self: start; }
+.memory-details { margin-top: 20px; border-top: 1px solid #c6cebb; padding-top: 16px; font-size: 14px; line-height: 1.8; }
+.memory-details summary { cursor: pointer; color: #294e3e; }
+.memory-details dl { border-top: 1px solid #c6cebb; padding-top: 16px; font-size: 12px; }
+.memory-details dt { font-weight: bold; color: #294e3e; }
+.memory-details dd { margin: 0 0 14px; }
 .memory-search { margin-top: 28px; max-width: 600px; }
 .memory-search label { display: block; font-size: 14px; color: #294e3e; margin-bottom: 10px; }
 .memory-search input { width: 100%; padding: 14px; border: 1px solid #89967e; border-radius: 4px; background: #fffef9; color: #294e3e; font: inherit; }

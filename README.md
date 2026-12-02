@@ -24,6 +24,8 @@ implementadas.
 - Demonstração interativa com três memórias fictícias, filtros por categoria
   e pesquisa por pessoa, título, texto ou ano (com ou sem acentos),
   sem recolha de dados ou ligação à base de dados.
+- Leitura expandida dos relatos fictícios, com narrador, ano e origem do conteúdo;
+  a pesquisa também encontra palavras no relato completo.
 - Endpoint `GET /health`, que confirma que a API está a responder.
 - Modelo entidade-relacionamento documentado para contas, famílias, pessoas e memórias.
 - Tabelas `families`, `people`, `users` e `family_memberships`, com chaves primárias, estrangeiras e restrições de integridade.
