@@ -52,8 +52,8 @@ SELECT CONCAT(@family,':',@ana,':',@rui);
     # A mesma familia serializa as duas tentativas. READ COMMITTED permite que B
     # veja o COMMIT de A depois de adquirir o bloqueio, em vez de um snapshot antigo.
     $guard = @"
-SELECT COUNT(*) INTO @owners FROM family_memberships fm JOIN users u ON u.id=fm.user_id
-WHERE fm.family_id=$familyId AND fm.role='owner' AND fm.revoked_at IS NULL AND u.deactivated_at IS NULL;
+SELECT COUNT(*) INTO @owners FROM active_family_owners fm
+WHERE fm.family_id=$familyId;
 UPDATE family_memberships SET revoked_at=CURRENT_TIMESTAMP(6)
 WHERE family_id=$familyId AND user_id=@target AND role='owner' AND revoked_at IS NULL AND @owners>1;
 SET @changed=ROW_COUNT();
@@ -111,7 +111,7 @@ SELECT CONCAT(@changed,':',@wait_us);
     if ($resultB.ExitStatus -ne 0 -or $resultB.Output.Trim() -notmatch '^0:(\d+)$') { throw "Resultado inesperado em B: $($resultB.Error) $($resultB.Output)" }
     $waitMicroseconds = [long]$Matches[1]
     if ($waitMicroseconds -lt 250000) { throw 'Espera inferior a 250ms: sobreposicao insuficiente; teste inconclusivo.' }
-    $remaining = Invoke-CheckedSql ($session + "`nSELECT COUNT(*)=1 AND MIN(fm.user_id)=$userB FROM family_memberships fm JOIN users u ON u.id=fm.user_id WHERE fm.family_id=$familyId AND fm.role='owner' AND fm.revoked_at IS NULL AND u.deactivated_at IS NULL;")
+    $remaining = Invoke-CheckedSql ($session + "`nSELECT COUNT(*)=1 AND MIN(fm.user_id)=$userB FROM active_family_owners fm WHERE fm.family_id=$familyId;")
     if ($remaining -ne '1') { throw 'O proprietario esperado nao foi preservado.' }
     Write-Output "PASS: A revogou 1 membro; B esperou $waitMicroseconds microssegundos e revogou 0; Rui permanece owner."
 } finally {

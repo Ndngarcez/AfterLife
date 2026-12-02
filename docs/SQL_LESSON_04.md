@@ -5,7 +5,7 @@
 
 O [script 006](../database/scripts/006_practice_owner_account_changes.sql)
 acrescenta um exercício com Ana e Rui, duas contas fictícias, e duas famílias.
-Requer os scripts de criação 001 e 003. Executar completo no Workbench, numa
+Requer os scripts de criação 001, 003 e 007. Executar completo no Workbench, numa
 ligação sem transação pendente. Os sete resultados devem devolver `1`.
 
 Ana começa como proprietária das duas famílias. Rui é proprietário apenas da
@@ -19,6 +19,14 @@ Consequentemente, Rui não pode ser despromovido a leitor da segunda família.
 Reativar Ana permite essa mudança de papel, mantendo proprietários ativos nas duas.
 
 ## A consulta principal
+
+O script [007](../database/scripts/007_create_active_family_owners.sql) cria a
+vista `active_family_owners`, usada por este exercício e pelo teste de
+revogações concorrentes. Aplicar 007 uma vez antes de repetir o exercício 006.
+A vista centraliza o filtro: papel owner, participação não revogada e conta
+não desativada. É uma consulta, não uma cópia dos dados, e não inicia transações.
+Usa os privilégios de quem a consulta (`SQL SECURITY INVOKER`). Não concede
+permissões de acesso à aplicação e não garante sozinha o último proprietário.
 
 `NOT EXISTS` procura famílias em que não existe outro proprietário ativo.
 A contagem dessas famílias tem de ser zero antes de desativar a conta.

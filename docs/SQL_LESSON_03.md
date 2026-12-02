@@ -46,6 +46,8 @@ Validado no MySQL em 2 de dezembro de 2026: os três resultados devolveram 1.
 O [teste de concorrência](../database/tests/Test-LastOwnerConcurrency.ps1) executa
 duas tentativas de revogação numa família fictícia com dois proprietários.
 Usa PowerShell 7 e o módulo `Microsoft.PowerShell.ThreadJob`.
+Aplicar primeiro o script 007, que cria a vista `active_family_owners` usada
+na contagem dos proprietários. O exercício 005 continua independente da vista.
 
 ```powershell
 & .\database\tests\Test-LastOwnerConcurrency.ps1 -AdapterPath .\.local\Invoke-AfterLifeSql.ps1

@@ -69,6 +69,7 @@ Estas consultas não constituem autorização na API nem garantem o último owne
 ## Concorrência — último proprietário
 
 `Test-LastOwnerConcurrency.ps1` acrescenta um teste com duas sessões reais.
+Requer também `007_create_active_family_owners.sql`, aplicado uma vez.
 O teste passou em 2 de dezembro de 2026: uma revogação foi aceite; a outra
 esperou pelo bloqueio, recontou os proprietários e foi impedida pela condição.
 Os dados fictícios temporariamente gravados foram removidos no fim.
