@@ -146,3 +146,5 @@ O número de associações deverá continuar igual. Mantém o `ROLLBACK` no fim.
 - [Restrições CHECK e tratamento de NULL](https://dev.mysql.com/doc/refman/8.0/en/create-table-check-constraints.html).
 - [Comparações binárias e espaços finais](https://dev.mysql.com/doc/refman/8.0/en/charset-binary-collations.html).
 - [Execução e resultados dos testes](../database/tests/README.md).
+
+Continuar com o [exercício SQL 03](SQL_LESSON_03.md), sobre o último proprietário.
