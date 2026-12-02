@@ -81,12 +81,22 @@
       <p class="eyebrow">UM PRIMEIRO OLHAR</p>
       <h2 id="demo-title">Pequenas memórias, grandes ligações.</h2>
       <p class="demo-intro">Conhece algumas recordações da família Oliveira, uma família inteiramente fictícia criada para esta demonstração.</p>
+      <div class="memory-search">
+        <label for="memory-search">Procurar nas memórias de exemplo</label>
+        <input id="memory-search" #searchInput type="search" [value]="searchQuery()"
+          (input)="searchQuery.set(searchInput.value)" placeholder="Ex.: António, jardim ou 1985"
+          aria-describedby="search-hint" />
+        <p id="search-hint">Pesquisa por pessoa, título, texto ou ano, com ou sem acentos.</p>
+      </div>
       <div class="memory-filters" role="group" aria-label="Filtrar memórias por categoria">
         @for (filter of filters; track filter) {
           <button type="button" [attr.aria-pressed]="selectedFilter() === filter" (click)="selectedFilter.set(filter)">{{ filter }}</button>
         }
       </div>
       <p class="result-count" role="status">{{ visibleMemories().length }} {{ visibleMemories().length === 1 ? 'memória de exemplo' : 'memórias de exemplo' }}</p>
+      @if (searchQuery() || selectedFilter() !== 'Todas') {
+        <button class="reset-search" type="button" (click)="resetSearch(); searchInput.focus()">Limpar pesquisa e filtros</button>
+      }
       <div class="demo-grid">
         @for (memory of visibleMemories(); track memory.id) {
           <article class="demo-card">
@@ -96,6 +106,11 @@
             <p class="memory-story">{{ memory.text }}</p>
             <span class="fiction-label">Relato fictício</span>
           </article>
+        } @empty {
+          <div class="empty-results">
+            <h3>Não encontrámos memórias.</h3>
+            <p>Experimenta outra palavra ou escolhe uma categoria diferente.</p>
+          </div>
         }
       </div>
       <p class="demo-disclaimer">Demonstração de navegação. Ainda não é possível criar ou guardar memórias.</p>
