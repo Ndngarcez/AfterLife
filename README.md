@@ -42,9 +42,11 @@ implementadas.
 - Vista SQL `active_family_owners` que centraliza a identificação de proprietários
   ativos, reutilizada pelo exercício de contas e pelo teste de concorrência.
 
-O frontend e a API funcionam separadamente nesta fase. O endpoint `/health`
-não consulta o MySQL; a ligação entre a API e a base de dados será desenvolvida
-numa etapa posterior.
+O frontend já verifica a API local através de `/api/health`, na opção «Ligação
+ao servidor local» do estado do projeto. O servidor de desenvolvimento Angular
+encaminha esse pedido para a API. A demonstração funciona mesmo com a API desligada.
+Os endpoints `/health` e `/api/health` não consultam o MySQL; a ligação entre a API
+e a base de dados será desenvolvida numa etapa posterior.
 
 ## Decisões de implementação
 

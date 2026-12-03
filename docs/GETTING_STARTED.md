@@ -70,6 +70,18 @@ Se as dependências já estão instaladas, basta `npm start`.
 Abrir <http://127.0.0.1:4200> e deixar este terminal aberto.
 
 As alterações aos ficheiros do frontend atualizam a página durante o desenvolvimento.
+Para verificar a comunicação entre as duas aplicações, abrir «Ligação ao servidor
+local», no estado do projeto no fim da página, e clicar em «Verificar ligação».
+O frontend pede `/api/health`; o proxy de desenvolvimento encaminha o pedido para
+`http://127.0.0.1:5080/api/health`. Se a API estiver desligada, aparece uma mensagem
+de indisponibilidade e a demonstração continua a funcionar. A verificação tem um
+limite de cinco segundos e pode ser repetida.
+
+O proxy está em `frontend/afterlife-web/proxy.conf.json`; alterações à sua configuração
+exigem reiniciar `npm start`. Só funciona no servidor de desenvolvimento. Uma futura
+publicação terá de encaminhar `/api` para a API na mesma origem; essa publicação
+não está configurada nesta etapa. Não foi necessário abrir o acesso CORS.
+
 Para parar qualquer um dos servidores, usar `Ctrl+C` no respetivo terminal.
 Se a porta estiver ocupada, verificar primeiro se já existe um servidor deste projeto
 em execução; não terminar processos de outros projetos.
