@@ -18,7 +18,7 @@ Esta verificação não publica o site nem usa a base de dados local.
 
 Os comandos `npm run test:demo` e `npm run test:api`, na pasta do frontend,
 verificam a consistência dos exemplos, a rejeição de respostas inválidas e a
-comunicação HTTP. São seis testes; os dois de integração exigem ambos os
+comunicação HTTP. São oito testes; os quatro de integração exigem ambos os
 servidores locais ativos.
 
 A demonstração permite carregar os relatos fictícios pela API em «Origem dos
@@ -26,6 +26,10 @@ exemplos». O endpoint `GET /api/demo/memories` lê apenas o ficheiro de demonst
 `backend/AfterLife.Api/Data/demo-memories.json`, sem consultar MySQL. Os exemplos
 locais são mantidos se o pedido falhar. Ao atualizar o conteúdo fictício, manter
 esse ficheiro alinhado com `frontend/afterlife-web/src/app/demo-memories.ts`.
+
+`GET /api/demo/memories/{id}` devolve uma memória individual. Identificadores
+inteiros inexistentes devolvem HTTP 404 com uma resposta Problem Details.
+Este endpoint ainda não corresponde a uma página individual no frontend.
 
 | Área | Tecnologias |
 | --- | --- |
