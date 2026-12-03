@@ -10,6 +10,12 @@ implementadas.
 
 ## Tecnologias
 
+A demonstração permite carregar os relatos fictícios pela API em «Origem dos
+exemplos». O endpoint `GET /api/demo/memories` lê apenas o ficheiro de demonstração
+`backend/AfterLife.Api/Data/demo-memories.json`, sem consultar MySQL. Os exemplos
+locais são mantidos se o pedido falhar. Ao atualizar o conteúdo fictício, manter
+esse ficheiro alinhado com `frontend/afterlife-web/src/app/demo-memories.ts`.
+
 | Área | Tecnologias |
 | --- | --- |
 | Frontend | Angular 22, TypeScript, HTML e CSS |

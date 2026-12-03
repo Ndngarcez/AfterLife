@@ -85,5 +85,10 @@
         }
       </div>
       <p class="demo-disclaimer">Demonstração de navegação. Ainda não é possível criar ou guardar memórias.</p>
+      <details>
+        <summary>Origem dos exemplos</summary>
+        <p class="demo-disclaimer" role="status">{{ sourceMessage() }}</p>
+        <button class="all-people" type="button" [disabled]="loading()" (click)="loadFromServer()">{{ loading() ? 'A carregar…' : 'Carregar exemplos do servidor' }}</button>
+      </details>
     </section>
 
