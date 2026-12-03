@@ -33,6 +33,9 @@ As páginas `/memorias/{id}` carregam estes relatos pela API, com regresso à
 demonstração e mensagens para memória inexistente ou servidor indisponível.
 As páginas permitem avançar e recuar entre relatos por ordem cronológica,
 usando a lista recebida da API, e indicam a posição na sequência.
+Ao regressar à lista, a pesquisa, os filtros, a vista e a ordenação mantêm-se
+durante a navegação. Este estado fica apenas em memória e é reposto ao atualizar
+a página; não é guardado em cookies nem enviado ao servidor.
 
 | Área | Tecnologias |
 | --- | --- |

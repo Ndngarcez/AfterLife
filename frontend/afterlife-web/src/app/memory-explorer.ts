@@ -4,7 +4,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { timeout } from 'rxjs';
 import { RouterLink } from '@angular/router';
 import { isDemoMemoryList } from './demo-contract';
-import { DEMO_MEMORIES, DEMO_PEOPLE, DemoPersonId, DemoMemory } from './demo-memories';
+import { DEMO_MEMORIES, DEMO_PEOPLE, DemoMemory } from './demo-memories';
+import { ExplorerState } from './explorer-state';
 
 @Component({
   imports: [RouterLink],
@@ -15,16 +16,17 @@ import { DEMO_MEMORIES, DEMO_PEOPLE, DemoPersonId, DemoMemory } from './demo-mem
 export class MemoryExplorer {
   private readonly http = inject(HttpClient);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly exploration = inject(ExplorerState);
   readonly loading = signal(false);
   readonly sourceMessage = signal('A mostrar os exemplos incluídos no site.');
   readonly filters = ['Todas', 'Histórias', 'Tradições', 'Lugares'] as const;
-  readonly selectedFilter = signal<string>('Todas');
-  readonly searchQuery = signal('');
+  readonly selectedFilter = this.exploration.selectedFilter;
+  readonly searchQuery = this.exploration.searchQuery;
   readonly people = DEMO_PEOPLE;
-  readonly selectedPersonId = signal<DemoPersonId | null>(null);
+  readonly selectedPersonId = this.exploration.selectedPersonId;
   readonly selectedPerson = computed(() => this.people.find(person => person.id === this.selectedPersonId()));
-  readonly timelineView = signal(false);
-  readonly newestFirst = signal(false);
+  readonly timelineView = this.exploration.timelineView;
+  readonly newestFirst = this.exploration.newestFirst;
   readonly memories = signal<readonly DemoMemory[]>(DEMO_MEMORIES);
   readonly visibleMemories = computed(() => {
     const query = this.normalize(this.searchQuery().trim());
