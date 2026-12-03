@@ -2,7 +2,7 @@ import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { catchError, of, switchMap, timeout } from 'rxjs';
+import { catchError, combineLatest, of, startWith, Subject, switchMap, timeout } from 'rxjs';
 import { DemoMemory } from './demo-memories';
 import { isDemoMemory, isDemoMemoryList } from './demo-contract';
 
@@ -36,12 +36,16 @@ import { isDemoMemory, isDemoMemoryList } from './demo-contract';
       } @else {
         <h1>{{ heading() }}</h1>
         <p role="status">{{ message() }}</p>
+        @if (canRetry()) {
+          <button type="button" (click)="retry()">Tentar novamente</button>
+        }
       }
     </main>
   `,
   styles: `
     main { max-width: 720px; margin: auto; padding: 48px 24px 80px; }
     a { color: #294e3e; }
+    button { font: inherit; background: #294e3e; color: white; border: 0; border-radius: 4px; padding: 14px 20px; cursor: pointer; }
     .label { font-size: 11px; letter-spacing: 2px; margin-top: 48px; }
     h1 { font: normal clamp(32px, 5vw, 48px)/1.2 Georgia, serif; color: #273e31; }
     p { line-height: 1.9; }
@@ -57,6 +61,8 @@ import { isDemoMemory, isDemoMemoryList } from './demo-contract';
 })
 export class MemoryPage {
   private readonly http = inject(HttpClient);
+  private readonly retries = new Subject<void>();
+  readonly canRetry = signal(false);
   readonly memory = signal<DemoMemory | null>(null);
   readonly sequence = signal<DemoMemory[]>([]);
   readonly position = computed(() => this.sequence().findIndex(item => item.id === this.memory()?.id));
@@ -66,8 +72,9 @@ export class MemoryPage {
   readonly message = signal('A contactar o servidor local.');
 
   constructor() {
-    this.http.get<unknown>('/api/demo/memories').pipe(
-      timeout(5000),
+    this.retries.pipe(
+      startWith(undefined),
+      switchMap(() => this.http.get<unknown>('/api/demo/memories').pipe(timeout(5000), catchError(() => of(null)))),
       takeUntilDestroyed(inject(DestroyRef)),
     ).subscribe({
       next: data => {
@@ -75,8 +82,9 @@ export class MemoryPage {
       },
       error: () => { /* Reading remains available if only the index request fails. */ },
     });
-    inject(ActivatedRoute).paramMap.pipe(
-      switchMap(params => {
+    combineLatest([inject(ActivatedRoute).paramMap, this.retries.pipe(startWith(undefined))]).pipe(
+      switchMap(([params]) => {
+        this.canRetry.set(false);
         this.memory.set(null);
         this.heading.set('A carregar a memória…');
         this.message.set('A contactar o servidor local.');
@@ -91,7 +99,8 @@ export class MemoryPage {
             if (error instanceof HttpErrorResponse && error.status === 404) this.notFound();
             else {
               this.heading.set('Não foi possível carregar a memória');
-              this.message.set('Verifica se o servidor local está ligado e atualiza esta página. Podes também voltar aos exemplos da demonstração.');
+              this.message.set('Verifica se o servidor local está ligado e tenta novamente. Podes também voltar aos exemplos da demonstração.');
+              this.canRetry.set(true);
             }
             return of(null);
           }),
@@ -104,8 +113,13 @@ export class MemoryPage {
       else {
         this.heading.set('Não foi possível apresentar a memória');
         this.message.set('O servidor devolveu uma resposta inesperada. Volta à demonstração para explorar os exemplos.');
+        this.canRetry.set(true);
       }
     });
+  }
+
+  retry(): void {
+    if (this.canRetry()) this.retries.next();
   }
 
   private notFound(): void {
