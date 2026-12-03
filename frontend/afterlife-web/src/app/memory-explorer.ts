@@ -2,10 +2,12 @@ import { Component, computed, signal, inject, DestroyRef } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { timeout } from 'rxjs';
+import { RouterLink } from '@angular/router';
 import { isDemoMemoryList } from './demo-contract';
 import { DEMO_MEMORIES, DEMO_PEOPLE, DemoPersonId, DemoMemory } from './demo-memories';
 
 @Component({
+  imports: [RouterLink],
   selector: 'app-memory-explorer',
   styleUrl: './memory-explorer.css',
   templateUrl: './memory-explorer.html',

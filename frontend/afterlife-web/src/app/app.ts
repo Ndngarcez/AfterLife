@@ -1,12 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { MemoryExplorer } from './memory-explorer';
-import { ServerStatus } from './server-status';
 
 @Component({
-  imports: [RouterOutlet, MemoryExplorer, ServerStatus],
+  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
+  template: '<router-outlet />',
 })
 export class App {}

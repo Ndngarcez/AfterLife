@@ -62,6 +62,7 @@
             <p class="memory-person">{{ memory.person }}</p>
             <p class="memory-story">{{ memory.text }}</p>
             <span class="fiction-label">Relato fictício</span>
+            <p><a [routerLink]="['/memorias', memory.id]">Abrir página da memória</a></p>
             <details class="memory-details">
               <summary [attr.aria-label]="'Ler relato completo: ' + memory.title">Ler relato completo</summary>
               @for (paragraph of memory.paragraphs; track $index) {

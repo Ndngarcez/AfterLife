@@ -29,7 +29,8 @@ esse ficheiro alinhado com `frontend/afterlife-web/src/app/demo-memories.ts`.
 
 `GET /api/demo/memories/{id}` devolve uma memória individual. Identificadores
 inteiros inexistentes devolvem HTTP 404 com uma resposta Problem Details.
-Este endpoint ainda não corresponde a uma página individual no frontend.
+As páginas `/memorias/{id}` carregam estes relatos pela API, com regresso à
+demonstração e mensagens para memória inexistente ou servidor indisponível.
 
 | Área | Tecnologias |
 | --- | --- |
