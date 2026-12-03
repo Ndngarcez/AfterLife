@@ -1,10 +1,10 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { catchError, of, switchMap, timeout } from 'rxjs';
 import { DemoMemory } from './demo-memories';
-import { isDemoMemory } from './demo-contract';
+import { isDemoMemory, isDemoMemoryList } from './demo-contract';
 
 @Component({
   selector: 'app-memory-page',
@@ -21,6 +21,17 @@ import { isDemoMemory } from './demo-contract';
           <p>{{ story.text }}</p>
           @for (paragraph of story.paragraphs; track $index) { <p>{{ paragraph }}</p> }
           <aside>Texto criado para a demonstração, recebido da API. Não corresponde a um testemunho real nem está acompanhado de documentos históricos.</aside>
+          @if (position() >= 0) {
+            <p class="reading-position">Memória {{ position() + 1 }} de {{ sequence().length }} · Ordem cronológica</p>
+            <nav aria-label="Navegar entre memórias">
+              @if (previous(); as item) {
+                <a [routerLink]="['/memorias', item.id]"><span>← Memória anterior</span><strong>{{ item.title }}</strong></a>
+              }
+              @if (next(); as item) {
+                <a [routerLink]="['/memorias', item.id]"><span>Memória seguinte →</span><strong>{{ item.title }}</strong></a>
+              }
+            </nav>
+          }
         </article>
       } @else {
         <h1>{{ heading() }}</h1>
@@ -36,15 +47,34 @@ import { isDemoMemory } from './demo-contract';
     p { line-height: 1.9; }
     .narrator { border-bottom: 1px solid #c6cebb; padding-bottom: 24px; }
     aside { padding: 24px; background: #e9eddf; font-size: 13px; line-height: 1.8; margin-top: 36px; }
+    .reading-position { font-size: 13px; margin-top: 32px; }
+    nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+    nav a { padding: 20px; border: 1px solid #89967e; border-radius: 6px; text-decoration: none; }
+    nav a:hover { background: #e9eddf; }
+    nav span { display: block; font-size: 12px; margin-bottom: 10px; }
+    nav strong { font: normal 20px/1.5 Georgia, serif; }
   `,
 })
 export class MemoryPage {
   private readonly http = inject(HttpClient);
   readonly memory = signal<DemoMemory | null>(null);
+  readonly sequence = signal<DemoMemory[]>([]);
+  readonly position = computed(() => this.sequence().findIndex(item => item.id === this.memory()?.id));
+  readonly previous = computed(() => this.position() > 0 ? this.sequence()[this.position() - 1] : undefined);
+  readonly next = computed(() => this.position() >= 0 ? this.sequence()[this.position() + 1] : undefined);
   readonly heading = signal('A carregar a memória…');
   readonly message = signal('A contactar o servidor local.');
 
   constructor() {
+    this.http.get<unknown>('/api/demo/memories').pipe(
+      timeout(5000),
+      takeUntilDestroyed(inject(DestroyRef)),
+    ).subscribe({
+      next: data => {
+        if (isDemoMemoryList(data)) this.sequence.set([...data].sort((a, b) => Number(a.year) - Number(b.year) || a.id - b.id));
+      },
+      error: () => { /* Reading remains available if only the index request fails. */ },
+    });
     inject(ActivatedRoute).paramMap.pipe(
       switchMap(params => {
         this.memory.set(null);

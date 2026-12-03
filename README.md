@@ -31,6 +31,8 @@ esse ficheiro alinhado com `frontend/afterlife-web/src/app/demo-memories.ts`.
 inteiros inexistentes devolvem HTTP 404 com uma resposta Problem Details.
 As páginas `/memorias/{id}` carregam estes relatos pela API, com regresso à
 demonstração e mensagens para memória inexistente ou servidor indisponível.
+As páginas permitem avançar e recuar entre relatos por ordem cronológica,
+usando a lista recebida da API, e indicam a posição na sequência.
 
 | Área | Tecnologias |
 | --- | --- |
