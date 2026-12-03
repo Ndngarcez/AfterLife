@@ -1,5 +1,7 @@
 # AfterLife
 
+[![AfterLife CI](https://github.com/Ndngarcez/AfterLife/actions/workflows/ci.yml/badge.svg)](https://github.com/Ndngarcez/AfterLife/actions/workflows/ci.yml)
+
 Projeto para construir uma plataforma gratuita de preservação de histórias de
 vida, memórias e relações familiares para as gerações futuras.
 
@@ -9,6 +11,10 @@ A autenticação, a árvore genealógica e a gestão de memórias ainda não est
 implementadas.
 
 ## Tecnologias
+
+O GitHub Actions compila o Angular e a API, verifica os exemplos e testa a
+comunicação HTTP em cada alteração de `main` e pull request para essa branch.
+Esta verificação não publica o site nem usa a base de dados local.
 
 Os comandos `npm run test:demo` e `npm run test:api`, na pasta do frontend,
 verificam a consistência dos exemplos, a rejeição de respostas inválidas e a
