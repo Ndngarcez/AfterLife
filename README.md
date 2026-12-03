@@ -35,6 +35,8 @@ Se a ligação falhar, «Tentar novamente» volta a pedir o relato e a lista de
 navegação, sem atualizar a página inteira. O botão não aparece para HTTP 404.
 As páginas permitem avançar e recuar entre relatos por ordem cronológica,
 usando a lista recebida da API, e indicam a posição na sequência.
+O título do separador mostra o nome do relato e acompanha os estados de
+carregamento e erro, sem manter o nome da história anterior.
 Ao regressar à lista, a pesquisa, os filtros, a vista e a ordenação mantêm-se
 durante a navegação. Este estado fica apenas em memória e é reposto ao atualizar
 a página; não é guardado em cookies nem enviado ao servidor.

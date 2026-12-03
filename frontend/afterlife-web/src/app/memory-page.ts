@@ -1,4 +1,5 @@
-import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, computed, effect, inject, signal } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -61,6 +62,7 @@ import { isDemoMemory, isDemoMemoryList } from './demo-contract';
 })
 export class MemoryPage {
   private readonly http = inject(HttpClient);
+  private readonly pageTitle = inject(Title);
   private readonly retries = new Subject<void>();
   readonly canRetry = signal(false);
   readonly memory = signal<DemoMemory | null>(null);
@@ -72,6 +74,9 @@ export class MemoryPage {
   readonly message = signal('A contactar o servidor local.');
 
   constructor() {
+    effect(() => {
+      this.pageTitle.setTitle(`${this.memory()?.title ?? this.heading()} — AfterLife`);
+    });
     this.retries.pipe(
       startWith(undefined),
       switchMap(() => this.http.get<unknown>('/api/demo/memories').pipe(timeout(5000), catchError(() => of(null)))),
