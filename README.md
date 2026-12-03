@@ -39,6 +39,11 @@ Ao regressar à lista, a pesquisa, os filtros, a vista e a ordenação mantêm-s
 durante a navegação. Este estado fica apenas em memória e é reposto ao atualizar
 a página; não é guardado em cookies nem enviado ao servidor.
 
+Endereços desconhecidos apresentam uma página «Página não encontrada», com
+ligações para o início e para a demonstração. O título do separador acompanha
+a navegação. Esta página é tratada pelo Angular; não altera o estado HTTP
+devolvido pelo servidor que aloja o frontend.
+
 | Área | Tecnologias |
 | --- | --- |
 | Frontend | Angular 22, TypeScript, HTML e CSS |
