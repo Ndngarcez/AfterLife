@@ -2,6 +2,7 @@ import { Component, computed, signal, inject, DestroyRef } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { timeout } from 'rxjs';
+import { isDemoMemoryList } from './demo-contract';
 import { DEMO_MEMORIES, DEMO_PEOPLE, DemoPersonId, DemoMemory } from './demo-memories';
 
 @Component({
@@ -39,7 +40,7 @@ export class MemoryExplorer {
     this.http.get<unknown>('/api/demo/memories').pipe(timeout(5000), takeUntilDestroyed(this.destroyRef)).subscribe({
       next: data => {
         this.loading.set(false);
-        if (!Array.isArray(data) || !data.every(isDemoMemory) || new Set(data.map(item => item.id)).size !== data.length) {
+        if (!isDemoMemoryList(data)) {
           this.sourceMessage.set('A resposta do servidor não é válida. Mantivemos os exemplos anteriores.');
           return;
         }
@@ -62,15 +63,4 @@ export class MemoryExplorer {
   private normalize(value: string): string {
     return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-PT');
   }
-}
-
-function isDemoMemory(value: unknown): value is DemoMemory {
-  if (typeof value !== 'object' || value === null) return false;
-  const item = value as Record<string, unknown>;
-  return Number.isSafeInteger(item['id']) && Number(item['id']) > 0 &&
-    DEMO_PEOPLE.some(person => person.id === item['narratorId']) &&
-    ['Histórias', 'Tradições', 'Lugares'].includes(String(item['category'])) &&
-    ['title', 'person', 'narrator', 'text', 'year'].every(key => typeof item[key] === 'string') &&
-    /^\d{4}$/.test(String(item['year'])) && Array.isArray(item['paragraphs']) &&
-    item['paragraphs'].every(paragraph => typeof paragraph === 'string');
 }

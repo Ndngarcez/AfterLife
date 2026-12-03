@@ -108,6 +108,15 @@ Não substitui os futuros testes de autenticação, permissões e relações fam
 - Links para as secções testados; sem erros ou avisos na consola do navegador.
 - Ambos os servidores escutam apenas em `127.0.0.1`.
 
+## Testes da demonstração e da API
+
+Na pasta `frontend/afterlife-web`, executar `npm run test:demo` para verificar
+os exemplos e a validação de respostas. Executar `npm run test:api` com a API
+na porta 5080 e o Angular na porta 4200 ativos para verificar o endpoint de
+memórias, o proxy e os endpoints de saúde. Usam o executor de testes do Node.js
+24, sem dependências adicionais. Uma falha devolve um código de saída diferente
+de zero. Estes testes não consultam nem alteram o MySQL.
+
 ## Pequeno exercício
 
 1. Abrir `backend/AfterLife.Api/Program.cs` e identificar o endereço `/health`.

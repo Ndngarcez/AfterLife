@@ -5,9 +5,12 @@
     "ng": "ng",
     "start": "ng serve --host 127.0.0.1 --port 4200",
     "build": "ng build",
+    "test:demo": "node --experimental-strip-types --test tests/demo-contract.test.mjs",
+    "test:api": "node --experimental-strip-types --test tests/demo-api.test.mjs",
     "watch": "ng build --watch --configuration development"
   },
   "private": true,
+  "type": "module",
   "packageManager": "npm@11.19.0",
   "dependencies": {
     "@angular/common": "~22.2.0",

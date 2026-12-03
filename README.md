@@ -10,6 +10,11 @@ implementadas.
 
 ## Tecnologias
 
+Os comandos `npm run test:demo` e `npm run test:api`, na pasta do frontend,
+verificam a consistência dos exemplos, a rejeição de respostas inválidas e a
+comunicação HTTP. São seis testes; os dois de integração exigem ambos os
+servidores locais ativos.
+
 A demonstração permite carregar os relatos fictícios pela API em «Origem dos
 exemplos». O endpoint `GET /api/demo/memories` lê apenas o ficheiro de demonstração
 `backend/AfterLife.Api/Data/demo-memories.json`, sem consultar MySQL. Os exemplos
