@@ -1,0 +1,52 @@
+<main>
+  <header><a routerLink="/">AfterLife</a><span>My Last Message</span></header>
+  <a class="back" routerLink="/" fragment="demo">Voltar à demonstração</a>
+  <section class="intro" aria-labelledby="page-title">
+    <p class="eyebrow">PALAVRAS PARA QUEM FICA</p>
+    <h1 id="page-title">A Minha Última Mensagem</h1>
+    <p>Há coisas que queremos dizer com as nossas próprias palavras.
+      Um agradecimento. Uma recordação. Uma forma de estar perto.</p>
+  </section>
+  <p class="demo-note"><strong>Demonstração fictícia.</strong> Esta página não guarda mensagens,
+    não confirma falecimentos e não cria ligações privadas.</p>
+  <section class="message-card" aria-labelledby="message-title">
+    <div class="card-top"><span>FAMÍLIA OLIVEIRA · EXEMPLO</span><span>{{ revealed() ? 'Pré-visualização' : 'Mensagem reservada · simulação' }}</span></div>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="14" width="18" height="15" rx="3"/><path d="M11 14V9a5 5 0 0 1 10 0v5M16 20v4"/></svg>
+    <h2 id="message-title">As minhas últimas palavras</h2>
+    <p class="subtitle">Há coisas que quero que saibam, mesmo quando já não estiver convosco.</p>
+    @if (!revealed()) {
+      <div class="countdown">
+        <p>Disponível no dia da cerimónia</p>
+        <div class="clock" aria-label="Exemplo de tempo restante: 2 dias, 14 horas, 32 minutos e 8 segundos">
+          <div><strong>02</strong><span>Dias</span></div><div><strong>14</strong><span>Horas</span></div>
+          <div><strong>32</strong><span>Minutos</span></div><div><strong>08</strong><span>Segundos</span></div>
+        </div>
+        <p class="small">Contagem ilustrativa, sem uma cerimónia agendada.</p>
+      </div>
+    } @else {
+      <blockquote>
+        <p>Se pudesse deixar-vos uma coisa, seria esta: continuem a encontrar tempo uns para os outros.</p>
+        <p>Lembrem-se dos almoços demorados, das histórias repetidas e do lugar que havia sempre para mais alguém à mesa.
+          É nesses pequenos gestos que o carinho continua.</p>
+        <p>Obrigada por todos os dias que partilhámos.</p>
+        <footer>Leonor Oliveira · personagem fictícia</footer>
+      </blockquote>
+    }
+    <button type="button" [attr.aria-expanded]="revealed()" (click)="revealed.set(!revealed())">
+      {{ revealed() ? 'Voltar à simulação reservada' : 'Pré-visualizar mensagem fictícia' }}
+    </button>
+    <p class="small" role="status">{{ revealed() ? 'Exemplo de mensagem em texto. Não é um testemunho real.' : 'Na demonstração, podes abrir o exemplo a qualquer momento.' }}</p>
+  </section>
+  <section class="concept" aria-labelledby="concept-title">
+    <p class="eyebrow">COMO IMAGINAMOS ESTA FUNCIONALIDADE</p>
+    <h2 id="concept-title">Uma escolha tua. Ao teu ritmo.</h2>
+    <div class="steps">
+      <article><h3>Preparar as palavras</h3><p>Escrever um texto ou gravar áudio ou vídeo. Poder alterar ou substituir a mensagem ao longo da vida.</p></article>
+      <article><h3>Escolher quem acompanha</h3><p>Nomear uma ou duas pessoas de confiança para acompanhar a disponibilização, respeitando a vontade do autor.</p></article>
+      <article><h3>Partilhar o momento</h3><p>Após confirmação do falecimento e autorização, definir uma data e hora para familiares e amigos acederem através de uma ligação privada.</p></article>
+    </div>
+    <p class="future">Funcionalidades planeadas, ainda não disponíveis. A confirmação, as permissões de acesso,
+      o cancelamento e a reprodução sincronizada precisam de ser definidos e implementados antes de qualquer utilização real.</p>
+  </section>
+  <footer class="page-footer">AfterLife · Para que cada história encontre o seu amanhã.</footer>
+</main>

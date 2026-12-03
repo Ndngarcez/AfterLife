@@ -1,0 +1,34 @@
+:host { display: block; }
+main { max-width: 1040px; margin: auto; padding: 32px 24px; }
+header { display: flex; align-items: baseline; gap: 16px; padding-bottom: 24px; border-bottom: 1px solid #d5dacd; }
+header a { font: 28px Georgia, serif; color: #273e31; text-decoration: none; }
+header span, .back { font-size: 14px; }
+.back { display: inline-block; margin-top: 24px; }
+.intro { max-width: 680px; margin: 52px auto 28px; text-align: center; }
+.eyebrow { font-size: 12px; letter-spacing: 2px; }
+h1 { font: normal clamp(36px, 6vw, 56px)/1.15 Georgia, serif; color: #273e31; margin: 20px 0; }
+p { line-height: 1.8; }
+.intro > p:last-child { font-size: 18px; }
+.demo-note { max-width: 760px; margin: 0 auto 24px; padding: 16px 20px; border: 1px solid #c6cebb; border-radius: 8px; font-size: 14px; }
+.message-card { max-width: 760px; margin: auto; background: #171e25; color: #f3f2ec; border-radius: 16px; padding: 28px 36px; text-align: center; }
+.card-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #c6d1ce; text-align: left; }
+svg { width: 32px; height: 32px; fill: none; stroke: #c6d1ce; stroke-width: 1.5; margin-top: 36px; }
+h2 { font: normal 32px/1.25 Georgia, serif; }
+.subtitle { color: #d3dad9; max-width: 510px; margin: auto; }
+.countdown, blockquote { border-top: 1px solid #42505a; margin: 28px 0; padding-top: 16px; }
+.clock { display: flex; justify-content: center; gap: clamp(16px, 4vw, 36px); margin: 24px 0; }
+.clock strong, .clock span { display: block; }
+.clock strong { font-size: 28px; font-variant-numeric: tabular-nums; }
+.clock span { font-size: 14px; margin-top: 8px; color: #d3dad9; }
+.small { font-size: 13px; color: #c6d1ce; }
+button { font: inherit; background: #e6ecdb; color: #203d30; border: 0; padding: 14px 20px; border-radius: 6px; cursor: pointer; max-width: 100%; }
+button:hover { background: #fff; }
+blockquote { text-align: left; font: 20px/1.8 Georgia, serif; }
+blockquote footer { font: 14px/1.6 Arial, sans-serif; color: #c6d1ce; }
+.concept { margin: 64px 0 40px; }
+.concept h2 { color: #273e31; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+h3 { font: normal 23px/1.3 Georgia, serif; color: #273e31; }
+.future { font-size: 14px; border-top: 1px solid #d5dacd; padding-top: 24px; }
+.page-footer { border-top: 1px solid #d5dacd; padding: 24px 0; font-size: 13px; }
+@media (max-width: 640px) { .steps { grid-template-columns: 1fr; gap: 4px; } .message-card { padding: 24px 18px; } main { padding: 24px 16px; } .intro { margin-top: 36px; } }

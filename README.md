@@ -12,6 +12,13 @@ implementadas.
 
 ## Tecnologias
 
+A página `/ultima-mensagem` apresenta o conceito «A Minha Última Mensagem»,
+acessível pela página inicial. Inclui um cartão reservado, uma contagem
+ilustrativa fixa e a pré-visualização de um texto fictício. Não guarda dados,
+não agenda cerimónias nem implementa acesso privado. Áudio, vídeo, confirmação
+de falecimento, pessoas de confiança e reprodução sincronizada são apenas
+funcionalidades planeadas.
+
 O GitHub Actions compila o Angular e a API, verifica os exemplos e testa a
 comunicação HTTP em cada alteração de `main` e pull request para essa branch.
 Esta verificação não publica o site nem usa a base de dados local.
