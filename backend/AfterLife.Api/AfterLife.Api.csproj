@@ -8,4 +8,8 @@
     <ProjectReference Include="..\AfterLife.Domain\AfterLife.Domain.csproj" />
     <ProjectReference Include="..\AfterLife.Infrastructure\AfterLife.Infrastructure.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.15" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
+  </ItemGroup>
 </Project>

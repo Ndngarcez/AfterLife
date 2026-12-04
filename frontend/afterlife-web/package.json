@@ -7,6 +7,7 @@
     "build": "ng build",
     "test:demo": "node --experimental-strip-types --test tests/demo-contract.test.mjs",
     "test:api": "node --experimental-strip-types --test tests/demo-api.test.mjs",
+    "test:private": "node --test tests/private-api.test.mjs",
     "watch": "ng build --watch --configuration development"
   },
   "private": true,
@@ -16,6 +17,7 @@
     "@angular/common": "~22.2.0",
     "@angular/compiler": "~22.2.0",
     "@angular/core": "~22.2.0",
+    "@angular/forms": "22.2.7",
     "@angular/platform-browser": "~22.2.0",
     "@angular/router": "~22.2.0",
     "rxjs": "~7.8.0",

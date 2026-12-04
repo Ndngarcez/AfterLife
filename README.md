@@ -6,11 +6,21 @@ Projeto para construir uma plataforma gratuita de preservação de histórias de
 vida, memórias e relações familiares para as gerações futuras.
 
 **Estado: em desenvolvimento inicial.** O repositório contém uma página de
-apresentação Angular, uma API ASP.NET Core mínima e as primeiras tabelas MySQL.
-A autenticação, a árvore genealógica e a gestão de memórias ainda não estão
-implementadas.
+apresentação Angular, uma API ASP.NET Core e as primeiras tabelas MySQL.
+Já é possível criar uma conta local e guardar uma mensagem privada em texto.
+A árvore genealógica, os anexos e a disponibilização após falecimento ainda
+não estão implementados. Esta versão não está preparada para publicação online.
 
 ## Tecnologias
+
+O espaço `/minha-mensagem` permite registar uma conta, entrar, guardar e editar
+uma mensagem por conta, pré-visualizar e terminar sessão. Usa ASP.NET Core
+Identity e SQLite local, separado das tabelas MySQL de estudo. O servidor
+verifica a sessão e a autoria, protege os pedidos de escrita contra CSRF e
+recusa alterações com uma revisão desatualizada. O texto não é enviado a
+familiares nem disponibilizado pela contagem decrescente.
+Consultar [mensagens privadas locais](docs/PRIVATE_MESSAGES.md) para execução,
+limites de segurança, localização dos dados e testes.
 
 A página `/ultima-mensagem` apresenta o conceito «A Minha Última Mensagem»,
 acessível pela página inicial. Inclui um cartão reservado, uma contagem
@@ -27,6 +37,9 @@ Os comandos `npm run test:demo` e `npm run test:api`, na pasta do frontend,
 verificam a consistência dos exemplos, a rejeição de respostas inválidas e a
 comunicação HTTP. São oito testes; os quatro de integração exigem ambos os
 servidores locais ativos.
+`npm run test:private` inicia a API compilada na porta 5081 com uma base temporária,
+testa contas, isolamento, CSRF, concorrência e persistência após reinício, e
+elimina apenas os seus dados temporários no fim. Não usa a base pessoal.
 
 A demonstração permite carregar os relatos fictícios pela API em «Origem dos
 exemplos». O endpoint `GET /api/demo/memories` lê apenas o ficheiro de demonstração
@@ -57,11 +70,14 @@ devolvido pelo servidor que aloja o frontend.
 | --- | --- |
 | Frontend | Angular 22, TypeScript, HTML e CSS |
 | Backend | C#, ASP.NET Core 10 |
-| Base de dados | MySQL 8, SQL manual, InnoDB, `utf8mb4` |
+| Base de dados | SQLite / EF Core para mensagens privadas locais; MySQL 8 para o modelo familiar em estudo |
 | Desenvolvimento | Git, PowerShell, MySQL Workbench |
 | Ambiente local | Windows e Ubuntu Server em VirtualBox, com acesso MySQL por SSH |
 
 ## O que já está implementado
+
+- Contas locais e mensagem privada em texto, com ASP.NET Core Identity,
+  proteção do conteúdo no servidor e controlo de concorrência na gravação.
 
 - Página inicial em português, responsiva e com navegação entre secções.
 - Demonstração interativa com três memórias fictícias, filtros por categoria

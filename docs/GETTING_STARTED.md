@@ -1,8 +1,10 @@
 # Executar os projetos base
 
 Esta etapa prepara o frontend Angular e a API ASP.NET Core no Windows.
-Ainda não existem contas, árvores familiares, memórias ou ligação da API ao MySQL.
-A base de dados continua a ser estudada e desenvolvida através de SQL manual.
+Já existem contas locais e uma mensagem privada em texto por conta, persistidas
+em SQLite. Ainda não existem árvores familiares, anexos ou ligação da API ao MySQL.
+O modelo MySQL continua a ser estudado através de SQL manual. Consultar
+[mensagens privadas](PRIVATE_MESSAGES.md) antes de utilizar dados reais.
 
 ## O que faz cada parte
 
@@ -27,8 +29,9 @@ não substitui a instalação do SDK.
 
 Os ficheiros `package.json` e `package-lock.json` registam as dependências do
 frontend. O `global.json` seleciona o SDK para este repositório e permite patches
-compatíveis da mesma série. Não é necessário instalar Entity Framework Core
-nem um conector MySQL nesta etapa.
+compatíveis da mesma série. Não é necessário instalar um conector MySQL
+nesta etapa para o modelo familiar. A funcionalidade privada
+já inclui Entity Framework Core SQLite e ASP.NET Core Identity, restaurados pelo `dotnet build`.
 
 Referências oficiais: [compatibilidade do Angular](https://angular.dev/reference/versions)
 e [suporte do .NET](https://dotnet.microsoft.com/en-us/platform/support/policy).

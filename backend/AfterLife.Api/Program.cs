@@ -1,5 +1,9 @@
+using AfterLife.Api;
+
 var builder = WebApplication.CreateBuilder(args);
+builder.AddPrivateMessages();
 var app = builder.Build();
+await app.MapPrivateMessages();
 var demoMemories = System.Text.Json.JsonSerializer.Deserialize<System.Text.Json.JsonElement>(
     File.ReadAllText(Path.Combine(app.Environment.ContentRootPath, "Data", "demo-memories.json")));
 var demoMemoriesById = demoMemories.EnumerateArray()

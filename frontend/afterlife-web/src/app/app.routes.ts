@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
+import { leavePrivateMessage } from './private-message-guard';
 
 export const routes: Routes = [
+  { path: 'minha-mensagem', title: 'A tua mensagem privada — AfterLife', canDeactivate: [leavePrivateMessage], loadComponent: () => import('./private-message').then(m => m.PrivateMessage) },
   { path: 'ultima-mensagem', title: 'A Minha Última Mensagem — AfterLife', loadComponent: () => import('./last-message').then(m => m.LastMessage) },
   { path: '', pathMatch: 'full', title: 'AfterLife — Histórias para as próximas gerações', loadComponent: () => import('./home').then(m => m.Home) },
   { path: 'memorias/:id', loadComponent: () => import('./memory-page').then(m => m.MemoryPage) },

@@ -43,6 +43,8 @@ jobs:
         working-directory: frontend/afterlife-web
       - name: Build API
         run: dotnet build backend/AfterLife.slnx --configuration Release
+      - name: Test private accounts and messages in isolated database
+        run: npm run test:private --prefix frontend/afterlife-web
       - name: Test API through Angular proxy
         shell: bash
         run: |

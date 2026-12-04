@@ -1,0 +1,23 @@
+main { max-width: 800px; margin: auto; padding: 40px 24px 80px; }
+h1, h2 { font-family: Georgia, serif; font-weight: normal; color: #273e31; }
+h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.2; }
+h2 { font-size: 28px; }
+p, aside { line-height: 1.7; }
+.eyebrow { letter-spacing: 2px; font-size: 12px; margin-top: 40px; }
+aside { background: #e9eddf; padding: 20px; font-size: 14px; margin: 24px 0; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+label { display: block; margin: 24px 0 8px; color: #273e31; }
+input, textarea { display: block; width: 100%; padding: 12px; border: 1px solid #84927a; border-radius: 6px; background: #fffef9; color: #273e31; font: inherit; line-height: 1.6; }
+textarea { resize: vertical; }
+button { font: inherit; padding: 13px 18px; border: 1px solid #294e3e; background: #294e3e; color: white; border-radius: 5px; cursor: pointer; margin: 12px 12px 0 0; }
+button:disabled { opacity: .6; cursor: not-allowed; }
+.secondary { background: transparent; color: #294e3e; }
+.link-button { background: none; border: none; color: #294e3e; padding-left: 0; text-decoration: underline; }
+.hint { font-size: 13px; }
+.session { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.error, .status { padding: 16px; border-left: 3px solid; }
+.error { color: #7a2825; background: #f7e9e3; }
+.status { background: #e9eddf; color: #294e3e; }
+.preview { background: #171e25; color: #f3f2ec; padding: 28px; border-radius: 12px; margin-top: 24px; overflow-wrap: anywhere; }
+.preview h2 { color: #f3f2ec; }
+.message-body { white-space: pre-wrap; }
