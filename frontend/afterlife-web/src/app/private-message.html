@@ -44,6 +44,16 @@
         </fieldset>
       </form>
       @if (preview()) { <article class="preview"><p class="hint">PRÉ-VISUALIZAÇÃO · NÃO PUBLICADA</p><h2>{{ title() }}</h2><p class="message-body">{{ body() }}</p></article> }
+      @if (savedAt()) {
+        <section aria-labelledby="copy-title">
+          <h2 id="copy-title">Uma cópia contigo</h2>
+          <p class="hint">Descarrega a versão guardada que tens aberta num ficheiro de texto. O ficheiro não tem palavra-passe: quem lhe tiver acesso poderá ler a mensagem.</p>
+          <button type="button" class="secondary" (click)="downloadCopy()" [disabled]="busy() || dirty()">Descarregar cópia em texto</button>
+          <button type="button" class="secondary" (click)="copyText()" [disabled]="busy() || dirty()">Copiar texto guardado</button>
+          <p class="hint">Se o navegador não descarregar o ficheiro, usa «Copiar texto guardado» e cola-o num documento privado.</p>
+          @if (dirty()) { <p class="hint">Guarda primeiro as alterações para as incluir na cópia.</p> }
+        </section>
+      }
     }
     <button class="link-button" type="button" (click)="reloadSaved()" [disabled]="busy()">Reabrir versão guardada</button>
   }

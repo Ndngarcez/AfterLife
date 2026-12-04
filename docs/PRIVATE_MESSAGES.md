@@ -12,6 +12,15 @@ e o texto e clicar em «Guardar mensagem privada». Só a confirmação do servi
 significa que a gravação terminou. Terminar sessão e voltar a entrar permite
 reabrir a mensagem. Alterações por guardar originam um aviso ao sair.
 
+«Descarregar cópia em texto» exporta a versão guardada aberta no editor para
+`afterlife-minha-mensagem.txt`, em UTF-8. É necessário guardar alterações pendentes
+antes de exportar. O ficheiro não tem cifragem nem palavra-passe; guardá-lo num
+local privado. Esta cópia permite ler o texto fora da aplicação, mas não restaura
+a conta, as chaves ou a base de dados. Não é feita qualquer partilha automática.
+Se o navegador não suportar o download, «Copiar texto guardado» copia o título
+e a mensagem para a área de transferência, mediante clique. A cópia também
+é texto simples e pode ficar no histórico da área de transferência do sistema.
+
 A palavra-passe exige 12 a 128 caracteres, incluindo maiúscula, minúscula e
 número. Não existe ainda recuperação de acesso ou alteração de palavra-passe.
 Guardar os dados de acesso num gestor de palavras-passe. As contas desta

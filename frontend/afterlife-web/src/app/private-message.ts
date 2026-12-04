@@ -110,6 +110,36 @@ export class PrivateMessage {
     } catch (error) { this.showError(error); }
     finally { this.busy.set(false); }
   }
+  downloadCopy(): void {
+    if (this.busy() || !this.loaded() || !this.savedAt() || this.dirty()) return;
+    this.error.set('');
+    const saved = this.original();
+    const text = `AfterLife — A Minha Última Mensagem\nCópia pessoal · não publicada\nGuardada em: ${this.savedAt()}\n\n${saved.title}\n\n${saved.body}\n`;
+    let url: string | undefined;
+    const link = document.createElement('a');
+    try {
+      url = URL.createObjectURL(new Blob(['\uFEFF', text], { type: 'text/plain;charset=utf-8' }));
+      link.href = url;
+      link.download = 'afterlife-minha-mensagem.txt';
+      document.body.append(link);
+      link.click();
+      this.status.set('Download da cópia solicitado. O ficheiro contém a mensagem em texto simples; guarda-o num local privado.');
+    } catch {
+      this.error.set('Não foi possível descarregar a cópia. A mensagem continua guardada no servidor.');
+    } finally {
+      link.remove();
+      if (url) { const objectUrl = url; window.setTimeout(() => URL.revokeObjectURL(objectUrl), 10000); }
+    }
+  }
+  async copyText(): Promise<void> {
+    if (this.busy() || !this.loaded() || !this.savedAt() || this.dirty()) return;
+    this.error.set('');
+    const saved = this.original();
+    try {
+      await navigator.clipboard.writeText(`${saved.title}\n\n${saved.body}`);
+      this.status.set('Texto copiado. Podes colá-lo num documento privado no teu computador.');
+    } catch { this.error.set('O navegador não permitiu copiar. Podes selecionar e copiar o texto manualmente no editor.'); }
+  }
   async logout(): Promise<void> {
     if (this.busy() || !this.canLeave()) return;
     this.busy.set(true); this.error.set('');
