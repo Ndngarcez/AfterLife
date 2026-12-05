@@ -1,8 +1,16 @@
 <main>
-  <a routerLink="/ultima-mensagem">Voltar a A Minha Última Mensagem</a>
+  <nav aria-label="Espaço pessoal">
+    <a routerLink="/">Início</a> ·
+    <a [routerLink]="storyMode ? '/minha-mensagem' : '/minha-historia'">{{ storyMode ? 'A Minha Última Mensagem' : 'A Minha História' }}</a>
+  </nav>
   <p class="eyebrow">O TEU ESPAÇO</p>
-  <h1>A tua mensagem, nas tuas palavras.</h1>
-  <p>Escreve, guarda e volta quando quiseres. A mensagem permanece privada na tua conta.</p>
+  <h1>{{ storyMode ? 'A Minha História' : 'A tua mensagem, nas tuas palavras.' }}</h1>
+  <p>{{ storyMode ? 'Um lugar para contar o teu percurso, guardar recordações e acrescentar novos capítulos. A história permanece privada na tua conta.' : 'Escreve, guarda e volta quando quiseres. A mensagem permanece privada na tua conta.' }}</p>
+  @if (storyMode) {
+    <aside>Começa pelo que sabes e pelo que viveste. Se usares um rascunho elaborado com IA,
+      identifica as fontes, revê o texto e assinala o que ainda precisa de confirmação.
+      Esta área é independente da tua última mensagem; não lê conversas automaticamente.</aside>
+  }
   <aside>Esta versão funciona apenas neste computador. Ainda não envia mensagens, não agenda cerimónias
     nem dá acesso a pessoas de confiança. Não existe recuperação de palavra-passe: guarda os teus dados de acesso num local seguro.</aside>
   @if (checking()) { <p role="status">A verificar a sessão…</p> }
@@ -34,12 +42,12 @@
         <fieldset [disabled]="busy()">
           <label for="message-title">Título</label>
           <input id="message-title" name="title" [ngModel]="title()" (ngModelChange)="title.set($event)" maxlength="120" required>
-          <label for="message-body">Mensagem</label>
+          <label for="message-body">{{ storyMode ? 'História' : 'Mensagem' }}</label>
           <textarea id="message-body" name="body" [ngModel]="body()" (ngModelChange)="body.set($event)" maxlength="10000" required rows="12" aria-describedby="body-help"></textarea>
           <p id="body-help" class="hint">{{ body().length }} / 10 000 caracteres. Só texto nesta primeira versão.</p>
-          <p class="save-state">{{ dirty() ? 'Tens alterações por guardar.' : savedAt() ? 'Todas as alterações estão guardadas.' : 'Ainda não guardaste uma mensagem.' }}</p>
+          <p class="save-state">{{ dirty() ? 'Tens alterações por guardar.' : savedAt() ? 'Todas as alterações estão guardadas.' : 'Ainda não guardaste este texto.' }}</p>
           @if (savedAt()) { <p class="hint">Última gravação: {{ savedAt() | date:'dd/MM/yyyy HH:mm' }} (hora deste dispositivo).</p> }
-          <button type="submit" [disabled]="!dirty() || !title().trim() || !body().trim()">{{ busy() ? 'A guardar…' : 'Guardar mensagem privada' }}</button>
+          <button type="submit" [disabled]="!dirty() || !title().trim() || !body().trim()">{{ busy() ? 'A guardar…' : storyMode ? 'Guardar história privada' : 'Guardar mensagem privada' }}</button>
           <button type="button" class="secondary" (click)="preview.set(!preview())" [attr.aria-expanded]="preview()">{{ preview() ? 'Fechar pré-visualização' : 'Pré-visualizar' }}</button>
         </fieldset>
       </form>

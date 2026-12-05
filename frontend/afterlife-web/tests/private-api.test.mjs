@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
+import { DatabaseSync } from 'node:sqlite';
 
 const api = fileURLToPath(new URL('../../../backend/AfterLife.Api/', import.meta.url));
 const origin = 'http://127.0.0.1:5081';
@@ -60,6 +61,7 @@ test('private messages: identity, CSRF, isolation, concurrency and persistence',
   const aliceCredentials = { username: 'test.alice', password };
   const bobCredentials = { username: 'test.bob', password };
   let revision;
+  let storyRevision;
   try {
     await start();
     await t.test('anonymous access is denied and CSRF is required even for registration', async () => {
@@ -99,6 +101,32 @@ test('private messages: identity, CSRF, isolation, concurrency and persistence',
       revision = current.revision;
       assert.ok(['One', 'Two'].includes(current.title));
     });
+    await t.test('additive upgrade preserves old accounts and messages', async () => {
+      await stop();
+      const db = new DatabaseSync(join(directory, 'afterlife.db'));
+      // Only this test's empty table is removed to reproduce the pre-story schema.
+      db.exec('DROP TABLE LifeStories'); db.close();
+      await start(); await alice.login(aliceCredentials); await bob.login(bobCredentials);
+      assert.equal((await (await alice.request('/message')).json()).message.revision, revision);
+      assert.equal((await (await alice.request('/story')).json()).message, null);
+    });
+    await t.test('life story has independent storage, authorization, CSRF and validation', async () => {
+      assert.equal((await anonymous.request('/story')).status, 401);
+      const draft = { title: 'My story', body: 'PRIVATE_LIFE_STORY_421', revision: null };
+      assert.equal((await alice.request('/story', 'PUT', draft, false)).status, 400);
+      assert.equal((await alice.request('/story', 'PUT', { ...draft, userId: 'test.bob' })).status, 400);
+      assert.equal((await alice.request('/story', 'PUT', { ...draft, body: '' })).status, 400);
+      assert.equal((await alice.request('/story', 'PUT', { ...draft, body: 'x'.repeat(10001) })).status, 400);
+      const response = await alice.request('/story', 'PUT', draft);
+      assert.equal(response.status, 200); storyRevision = (await response.json()).revision;
+      const story = await alice.request('/story');
+      assert.equal(story.headers.get('cache-control'), 'no-store');
+      assert.equal((await story.json()).message.body, draft.body);
+      assert.equal((await (await bob.request('/story')).json()).message, null);
+      assert.equal((await bob.request('/story', 'PUT', { ...draft, revision: storyRevision })).status, 409);
+      assert.equal((await alice.request('/story', 'PUT', draft)).status, 409);
+      assert.equal((await (await alice.request('/message')).json()).message.revision, revision);
+    });
     await t.test('logout removes access and repeated wrong passwords lock the account', async () => {
       assert.equal((await bob.request('/logout', 'POST', {})).status, 200);
       assert.equal((await bob.request('/message')).status, 401);
@@ -111,9 +139,12 @@ test('private messages: identity, CSRF, isolation, concurrency and persistence',
       const bytes = await readFile(join(directory, 'afterlife.db'));
       assert.equal(bytes.includes(Buffer.from('PRIVATE_SENTINEL_STORY_729')), false);
       assert.equal(bytes.includes(Buffer.from(password)), false);
+      assert.equal(bytes.includes(Buffer.from('PRIVATE_LIFE_STORY_421')), false);
       await start(); await alice.login(aliceCredentials);
       const message = (await (await alice.request('/message')).json()).message;
       assert.equal(message.body, 'PRIVATE_SENTINEL_STORY_729'); assert.equal(message.revision, revision);
+      const story = (await (await alice.request('/story')).json()).message;
+      assert.equal(story.body, 'PRIVATE_LIFE_STORY_421'); assert.equal(story.revision, storyRevision);
     });
   } finally { await stop(); await rm(directory, { recursive: true, force: true }); }
 });

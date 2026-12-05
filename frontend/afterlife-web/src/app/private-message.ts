@@ -1,7 +1,7 @@
 import { Component, HostListener, computed, inject, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { firstValueFrom, timeout } from 'rxjs';
 
@@ -13,6 +13,8 @@ interface SavedMessage { title: string; body: string; revision: string; updatedA
   styleUrl: './private-message.css',
 })
 export class PrivateMessage {
+  readonly storyMode = inject(ActivatedRoute).snapshot.data['story'] === true;
+  private readonly endpoint = this.storyMode ? '/api/private/story' : '/api/private/message';
   private readonly http = inject(HttpClient);
   private token = '';
   private revision: string | null = null;
@@ -72,7 +74,7 @@ export class PrivateMessage {
       await this.session();
       if (!resumeDraft) await this.load();
       this.expired.set(false);
-      this.status.set('Sessão iniciada. Só a tua conta pode consultar esta mensagem através da aplicação.');
+      this.status.set('Sessão iniciada. Este texto é privado e só pode ser consultado pela tua conta através da aplicação.');
     } catch (error) { if (wasExpired) this.username.set(draftOwner); this.status.set(''); this.showError(error); }
     finally { this.password = ''; this.confirmation = ''; this.busy.set(false); }
   }
@@ -83,7 +85,7 @@ export class PrivateMessage {
   private options() { return { headers: { 'X-CSRF-TOKEN': this.token } }; }
   private async load(): Promise<void> {
     this.loaded.set(false);
-    const result = await firstValueFrom(this.http.get<{ message: SavedMessage | null }>('/api/private/message').pipe(timeout(10000)));
+    const result = await firstValueFrom(this.http.get<{ message: SavedMessage | null }>(this.endpoint).pipe(timeout(10000)));
     const message = result.message;
     this.title.set(message?.title ?? ''); this.body.set(message?.body ?? '');
     this.original.set({ title: this.title(), body: this.body() });
@@ -102,11 +104,11 @@ export class PrivateMessage {
     this.busy.set(true); this.error.set(''); this.status.set('');
     const title = this.title().trim(), body = this.body().trim();
     try {
-      const saved = await firstValueFrom(this.http.put<{revision: string; updatedAt: string}>('/api/private/message',
+      const saved = await firstValueFrom(this.http.put<{revision: string; updatedAt: string}>(this.endpoint,
         { title, body, revision: this.revision }, this.options()).pipe(timeout(10000)));
       this.revision = saved.revision; this.savedAt.set(saved.updatedAt);
       this.title.set(title); this.body.set(body); this.original.set({ title, body });
-      this.status.set('Mensagem guardada no servidor. Continua privada e não está agendada para envio.');
+      this.status.set(this.storyMode ? 'História guardada no servidor. Continua privada e podes revê-la quando quiseres.' : 'Mensagem guardada no servidor. Continua privada e não está agendada para envio.');
     } catch (error) { this.showError(error); }
     finally { this.busy.set(false); }
   }
@@ -114,13 +116,13 @@ export class PrivateMessage {
     if (this.busy() || !this.loaded() || !this.savedAt() || this.dirty()) return;
     this.error.set('');
     const saved = this.original();
-    const text = `AfterLife — A Minha Última Mensagem\nCópia pessoal · não publicada\nGuardada em: ${this.savedAt()}\n\n${saved.title}\n\n${saved.body}\n`;
+    const text = `AfterLife — ${this.storyMode ? 'A Minha História' : 'A Minha Última Mensagem'}\nCópia pessoal · não publicada\nGuardada em: ${this.savedAt()}\n\n${saved.title}\n\n${saved.body}\n`;
     let url: string | undefined;
     const link = document.createElement('a');
     try {
       url = URL.createObjectURL(new Blob(['\uFEFF', text], { type: 'text/plain;charset=utf-8' }));
       link.href = url;
-      link.download = 'afterlife-minha-mensagem.txt';
+      link.download = this.storyMode ? 'afterlife-minha-historia.txt' : 'afterlife-minha-mensagem.txt';
       document.body.append(link);
       link.click();
       this.status.set('Download da cópia solicitado. O ficheiro contém a mensagem em texto simples; guarda-o num local privado.');

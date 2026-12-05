@@ -2,7 +2,14 @@
 
 Esta primeira implementação permite registar uma conta com nome de utilizador
 e palavra-passe, entrar, guardar uma mensagem em texto e editá-la mais tarde.
-Cada conta tem uma mensagem. A pré-visualização não publica o texto.
+Cada conta tem uma mensagem e uma história independentes. A pré-visualização não publica o texto.
+
+«A Minha História», em <http://127.0.0.1:4200/minha-historia>, utiliza a mesma
+conta para guardar um título e até 10 000 caracteres de narrativa pessoal.
+Guardar a história não altera a última mensagem. É possível rever, editar e
+exportar cada texto separadamente. Os rascunhos preparados com apoio de IA
+devem indicar as fontes e ser revistos pelo autor; a aplicação não lê conversas
+nem gera biografias automaticamente. Conteúdo pessoal nunca deve entrar no Git.
 
 ## Utilizar
 
@@ -68,9 +75,12 @@ contas, conflito de gravações, logout, bloqueio e persistência após reiníci
 A base pessoal não é utilizada. O teste termina o processo que iniciou e remove
 a sua pasta temporária. Esta verificação também corre no GitHub Actions.
 
-O esquema SQLite inicial é criado com `EnsureCreated`. Alterações futuras ao
-esquema exigem uma estratégia de migração que preserve os dados; não apagar a
-base para aplicar alterações.
+O esquema SQLite inicial é criado com `EnsureCreated`. A tabela `LifeStories`
+é acrescentada de forma idempotente às instalações existentes, sem alterar
+contas ou mensagens. O teste verifica esta atualização, a separação da história,
+permissões, validação, revisões e persistência cifrada após reinício.
+Outras alterações futuras exigem migrações que preservem os dados; não apagar
+a base para aplicar alterações.
 
 ## Ainda por implementar
 

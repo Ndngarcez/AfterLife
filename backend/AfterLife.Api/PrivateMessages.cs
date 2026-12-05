@@ -16,10 +16,13 @@ namespace AfterLife.Api;
 public sealed class PrivateDb(DbContextOptions<PrivateDb> options) : IdentityDbContext<IdentityUser>(options)
 {
     public DbSet<PrivateMessage> Messages => Set<PrivateMessage>();
+    public DbSet<LifeStory> LifeStories => Set<LifeStory>();
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
         builder.Entity<PrivateMessage>().HasOne<IdentityUser>().WithMany()
+            .HasForeignKey(m => m.UserId).OnDelete(DeleteBehavior.Cascade);
+        builder.Entity<LifeStory>().HasOne<IdentityUser>().WithMany()
             .HasForeignKey(m => m.UserId).OnDelete(DeleteBehavior.Cascade);
     }
 }
@@ -95,7 +98,11 @@ public static class PrivateMessages
     public static async Task MapPrivateMessages(this WebApplication app)
     {
         using (var scope = app.Services.CreateScope())
-            await scope.ServiceProvider.GetRequiredService<PrivateDb>().Database.EnsureCreatedAsync();
+        {
+            var db = scope.ServiceProvider.GetRequiredService<PrivateDb>();
+            await db.Database.EnsureCreatedAsync();
+            await LifeStories.EnsureSchema(db);
+        }
         app.UseAuthentication();
         app.UseAuthorization();
         app.UseRateLimiter();
@@ -117,6 +124,7 @@ public static class PrivateMessages
             await next(context);
         });
         var group = app.MapGroup("/api/private");
+        group.MapLifeStories();
         group.MapGet("/session", (HttpContext ctx, IAntiforgery csrf) => Results.Ok(new
         {
             username = ctx.User.Identity?.IsAuthenticated == true ? ctx.User.Identity.Name : null,
