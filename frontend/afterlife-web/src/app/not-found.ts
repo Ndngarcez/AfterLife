@@ -6,7 +6,7 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   template: `
     <main>
-      <a routerLink="/">AfterLife — início</a>
+      <a routerLink="/">Memorlace — início</a>
       <p class="label">PÁGINA NÃO ENCONTRADA · 404</p>
       <h1>Este caminho ainda não tem uma história.</h1>
       <p>O endereço pode estar incompleto ou a página pode já não existir.

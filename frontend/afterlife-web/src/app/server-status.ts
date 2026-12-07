@@ -43,7 +43,7 @@ export class ServerStatus {
           'status' in response && response.status === 'ok' &&
           'service' in response && response.service === 'AfterLife.Api') {
           this.state.set('online');
-          this.message.set('O servidor AfterLife respondeu à última verificação.');
+          this.message.set('O servidor Memorlace respondeu à última verificação.');
         } else {
           this.state.set('unexpected');
           this.message.set('O servidor respondeu, mas a resposta não é a esperada. Podes tentar novamente.');

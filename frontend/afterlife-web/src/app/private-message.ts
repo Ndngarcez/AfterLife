@@ -116,13 +116,13 @@ export class PrivateMessage {
     if (this.busy() || !this.loaded() || !this.savedAt() || this.dirty()) return;
     this.error.set('');
     const saved = this.original();
-    const text = `AfterLife — ${this.storyMode ? 'A Minha História' : 'A Minha Última Mensagem'}\nCópia pessoal · não publicada\nGuardada em: ${this.savedAt()}\n\n${saved.title}\n\n${saved.body}\n`;
+    const text = `Memorlace — ${this.storyMode ? 'A Minha História' : 'A Minha Última Mensagem'}\nCópia pessoal · não publicada\nGuardada em: ${this.savedAt()}\n\n${saved.title}\n\n${saved.body}\n`;
     let url: string | undefined;
     const link = document.createElement('a');
     try {
       url = URL.createObjectURL(new Blob(['\uFEFF', text], { type: 'text/plain;charset=utf-8' }));
       link.href = url;
-      link.download = this.storyMode ? 'afterlife-minha-historia.txt' : 'afterlife-minha-mensagem.txt';
+      link.download = this.storyMode ? 'memorlace-minha-historia.txt' : 'memorlace-minha-mensagem.txt';
       document.body.append(link);
       link.click();
       this.status.set('Download da cópia solicitado. O ficheiro contém a mensagem em texto simples; guarda-o num local privado.');

@@ -75,7 +75,7 @@ export class MemoryPage {
 
   constructor() {
     effect(() => {
-      this.pageTitle.setTitle(`${this.memory()?.title ?? this.heading()} — AfterLife`);
+      this.pageTitle.setTitle(`${this.memory()?.title ?? this.heading()} — Memorlace`);
     });
     this.retries.pipe(
       startWith(undefined),
